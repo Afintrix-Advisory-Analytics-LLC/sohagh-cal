@@ -10,8 +10,6 @@
 "use client";
 
 import { DefaultSeo } from "next-seo";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import Head from "next/head";
 import Script from "next/script";
 
@@ -31,15 +29,6 @@ export interface CalPageWrapper {
   (props?: AppProps): JSX.Element;
   PageWrapper?: AppProps["Component"]["PageWrapper"];
 }
-
-const interFont = Inter({ subsets: ["latin"], variable: "--font-sans", preload: true, display: "swap" });
-const calFont = localFont({
-  src: "../fonts/CalSans-SemiBold.woff2",
-  variable: "--font-cal",
-  preload: true,
-  display: "swap",
-  weight: "600",
-});
 
 function PageWrapper(props: AppProps) {
   const { Component, pageProps, err, router } = props;
@@ -70,7 +59,7 @@ function PageWrapper(props: AppProps) {
         />
       </Head>
       <DefaultSeo
-        // Set canonical to https://cal.com or self-hosted URL
+        // Set canonical to https://afintrix.com or self-hosted URL
         canonical={
           IS_CALCOM
             ? buildCanonical({ path, origin: getCalcomUrl() }) // cal.com & .dev
@@ -89,8 +78,8 @@ function PageWrapper(props: AppProps) {
 
       <style jsx global>{`
         :root {
-          --font-sans: ${interFont.style.fontFamily}, system-ui;
-          --font-cal: ${calFont.style.fontFamily};
+          --font-sans: "Poppins", Arial, sans-serif;
+          --font-cal: "Montserrat", Arial, sans-serif;
         }
       `}</style>
       <IconSprites />

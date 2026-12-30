@@ -18,7 +18,7 @@ export const generateMetadata = async ({ params }: ServerPageProps) => {
   const stepParam = (await params).step;
   const step = stepParam && Array.isArray(stepParam) ? stepParam.join("/") : "";
   return await _generateMetadata(
-    (t) => `${APP_NAME} - ${t("getting_started")}`,
+    (t) => `${t("getting_started")} - ${APP_NAME}`,
     () => "",
     true,
     undefined,

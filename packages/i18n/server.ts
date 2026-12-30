@@ -66,6 +66,12 @@ export const getTranslation = async (locale: string, ns: string) => {
 
   const _i18n = createInstance();
   _i18n.init({
+    interpolation: {
+      escape: (text: string) =>
+        typeof text === "string"
+          ? text.replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`)
+          : text,
+    },
     lng: locale,
     resources: {
       [locale]: {

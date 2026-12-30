@@ -1,6 +1,5 @@
 ---
 items:
-  - iframe: { src: https://www.youtube.com/embed/t-aE7xdT7Cs?si=975eoWL7ZL_zybXl }
   - 1.jpeg
   - 2.jpeg
   - 3.jpeg

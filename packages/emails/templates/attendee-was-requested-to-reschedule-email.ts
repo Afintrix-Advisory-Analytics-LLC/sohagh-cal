@@ -44,9 +44,7 @@ export default class AttendeeWasRequestedToRescheduleEmail extends OrganizerSche
     <div style="line-height: 6px;">
       <p style="color: #494949;">${this.t("when")}</p>
       <p style="color: #494949; font-weight: 400; line-height: 24px;text-decoration: line-through;">
-      ${this.t(this.getOrganizerStart("dddd").toLowerCase())}, ${this.t(
-        this.getOrganizerStart("MMMM").toLowerCase()
-      )} ${this.getOrganizerStart("D")}, ${this.getOrganizerStart("YYYY")} | ${this.getOrganizerStart(
+      ${this.t(this.getOrganizerStart("dddd").toLowerCase())}, ${this.getOrganizerStart("MM/DD/YY")} | ${this.getOrganizerStart(
         "h:mma"
       )} - ${this.getOrganizerEnd("h:mma")} <span style="color: #888888">(${this.getTimezone()})</span>
       </p>

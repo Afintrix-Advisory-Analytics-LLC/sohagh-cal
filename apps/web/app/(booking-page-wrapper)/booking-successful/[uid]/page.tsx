@@ -21,7 +21,7 @@ export default function BookingSuccessful() {
   // Format the data for the BookingSuccessCard
   const startTime = booking.startTime ? dayjs(booking.startTime) : null;
   const endTime = booking.endTime ? dayjs(booking.endTime) : null;
-  const timeZone = booking.booker?.timeZone || booking.host?.timeZone || dayjs.tz.guess();
+  const timeZone = booking.booker?.timeZone || booking.host?.timeZone || "America/New_York";
 
   const formattedDate = startTime ? startTime.tz(timeZone).format("dddd, MMMM D, YYYY") : "";
   const formattedTime = startTime ? startTime.tz(timeZone).format("h:mm A") : "";

@@ -64,7 +64,7 @@ export const getScheduleByEventSlugHandler = async ({ ctx, input }: GetOptions) 
       name: "No schedules found",
       availability: EMPTY_SCHEDULE,
       dateOverrides: [],
-      timeZone: ctx.user.timeZone || "Europe/London",
+      timeZone: ctx.user.timeZone || "America/New_York",
       workingHours: [],
       isDefault: true,
     };

@@ -13,10 +13,10 @@ export const metadata = {
   category: "calendar",
   categories: ["calendar"],
   logo: "icon.svg",
-  publisher: "Cal.diy",
+  publisher: "Afintrix",
   slug: "google-calendar",
-  url: "https://cal.com/",
-  email: "help@cal.com",
+  url: "https://afintrix.com",
+  email: "support@afintrix.com",
   dirName: "googlecalendar",
   isOAuth: true,
   delegationCredential: {

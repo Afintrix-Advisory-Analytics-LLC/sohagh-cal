@@ -1,3 +1,4 @@
+import { afxDateFormat } from "@calcom/lib/afintrixDates";
 import { sendBookingRedirectNotification } from "@calcom/emails/workflow-email-service";
 import { getTranslation } from "@calcom/i18n/server";
 import prisma from "@calcom/prisma";
@@ -69,8 +70,8 @@ export const outOfOfficeEntryDelete = async ({ ctx, input }: TBookingRedirectDel
 
   const t = await getTranslation(ctx.user.locale ?? "en", "common");
 
-  const formattedStartDate = new Intl.DateTimeFormat("en-US").format(deletedOutOfOfficeEntry.start);
-  const formattedEndDate = new Intl.DateTimeFormat("en-US").format(deletedOutOfOfficeEntry.end);
+  const formattedStartDate = afxDateFormat("en-US").format(deletedOutOfOfficeEntry.start);
+  const formattedEndDate = afxDateFormat("en-US").format(deletedOutOfOfficeEntry.end);
 
   await sendBookingRedirectNotification({
     language: t,

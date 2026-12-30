@@ -159,16 +159,8 @@ export const constructGenericImage = async ({ title, description }: GenericImage
   return encodeURIComponent(`/api/social/og/image?${params.toString()}`);
 };
 
-const Wrapper = ({ children, variant = "light", rotateBackground }: WrapperProps) => (
-  <div tw="flex w-full h-full">
-    <img
-      tw="flex absolute left-0 top-0 w-full h-[110%]"
-      style={rotateBackground ? { transform: "rotate(180deg)" } : undefined}
-      src={`${WEBAPP_URL}/social-bg-${variant}-lines.jpg`}
-      alt="background"
-      width="1200"
-      height="600"
-    />
+const Wrapper = ({ children }: WrapperProps) => (
+  <div tw="flex w-full h-full" style={{ background: "#F6F7FB", borderTop: "16px solid #121CA4" }}>
     <div tw="flex flex-col w-full h-full px-[80px] py-[70px] items-start justify-center">{children}</div>
   </div>
 );
@@ -205,9 +197,9 @@ export const Meeting = ({ title, users = [], profile }: MeetingImageProps) => {
     <Wrapper variant={config.variant}>
       <div tw="h-full flex flex-col justify-start">
         <div tw="flex items-center justify-center" style={{ fontFamily: "cal", fontWeight: 300 }}>
-          <img src={`${WEBAPP_URL}/${config.logo}`} width={config.logoWidth} alt="Logo" />
+          <img src={`${WEBAPP_URL}${config.logo}`} width={config.logoWidth} alt="Logo" />
           {avatars.length > 0 && (
-            <div style={{ color: "#111827" }} tw="font-bold text-[92px] mx-8 bottom-2">
+            <div style={{ color: "#121CA4" }} tw="font-bold text-[92px] mx-8 bottom-2">
               /
             </div>
           )}
@@ -230,7 +222,7 @@ export const Meeting = ({ title, users = [], profile }: MeetingImageProps) => {
             )}
           </div>
         </div>
-        <div style={{ color: "#111827" }} tw="relative flex text-[54px] w-full flex-col mt-auto">
+        <div style={{ color: "#121CA4" }} tw="relative flex text-[54px] w-full flex-col mt-auto">
           <div
             tw="flex w-[1040px] overflow-hidden"
             style={{
@@ -298,7 +290,7 @@ export const App = ({ name, description, logoUrl }: AppImageProps) => {
   return (
     <Wrapper variant={config.variant}>
       <img
-        src={`${WEBAPP_URL}/${config.logo}`}
+        src={`${WEBAPP_URL}${config.logo}`}
         width={config.logoWidth}
         alt="Logo"
         tw="absolute right-[48px] top-[48px]"
@@ -316,7 +308,7 @@ export const App = ({ name, description, logoUrl }: AppImageProps) => {
           />
         </div>
       </div>
-      <div style={{ color: "#111827" }} tw="flex mt-auto w-full flex-col">
+      <div style={{ color: "#121CA4" }} tw="flex mt-auto w-full flex-col">
         <div tw="flex text-[64px] mb-7" style={{ fontFamily: "cal", fontWeight: 600 }}>
           {name}
         </div>
@@ -340,10 +332,10 @@ export const Generic = ({ title, description }: GenericImageProps) => {
     <Wrapper variant={config.variant}>
       <div tw="h-full flex flex-col justify-start">
         <div tw="flex items-center justify-center" style={{ fontFamily: "cal", fontWeight: 300 }}>
-          <img src={`${WEBAPP_URL}/${config.logo}`} width={config.logoWidth} alt="Logo" />
+          <img src={`${WEBAPP_URL}${config.logo}`} width={config.logoWidth} alt="Logo" />
         </div>
 
-        <div style={{ color: "#111827" }} tw="relative flex text-[54px] w-full flex-col mt-auto">
+        <div style={{ color: "#121CA4" }} tw="relative flex text-[54px] w-full flex-col mt-auto">
           <div tw="flex w-[1040px]" style={{ fontFamily: "cal" }}>
             {title}
           </div>

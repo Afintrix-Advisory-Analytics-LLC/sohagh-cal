@@ -342,7 +342,7 @@ const CustomEventTypeModalForm: FC<CustomEventTypeModalFormProps> = (props) => {
               </p>
               <p
                 className={classNames(
-                  "text-default ml-1.5 text-[10px] font-normal",
+                  "text-default ml-1.5 text-[11px] font-normal",
                   customClassNames?.previewSection?.previewEventBox?.eventTime
                 )}>
                 8 - 10 AM

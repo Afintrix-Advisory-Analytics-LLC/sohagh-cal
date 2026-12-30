@@ -1,5 +1,6 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
 import React, { Suspense } from "react";
 
 import classNames from "@calcom/ui/classNames";
@@ -64,7 +65,7 @@ export default function Header({
             <div>
               {title ? (
                 <h1 className="font-cal text-emphasis mb-1 text-xl font-semibold leading-5 tracking-wide">
-                  {title}
+                  {headingCase(title)}
                 </h1>
               ) : (
                 <div className="bg-emphasis mb-1 h-5 w-24 animate-pulse rounded-lg" />

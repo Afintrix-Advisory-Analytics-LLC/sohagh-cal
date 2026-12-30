@@ -44,6 +44,12 @@ export const useLocale = (): useLocaleReturnType => {
     if (!serverI18nInstances.has(instanceKey)) {
       const i18n = createInstance();
       i18n.init({
+        interpolation: {
+          escape: (text: string) =>
+            typeof text === "string"
+              ? text.replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`)
+              : text,
+        },
         lng: locale,
         resources: {
           [locale]: {

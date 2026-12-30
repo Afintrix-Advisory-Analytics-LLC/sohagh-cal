@@ -1,6 +1,5 @@
 ---
 items:
-  - iframe: { src: https://www.youtube.com/embed/X6XVzJ0E8xY }
   - 1.jpeg
   - 2.webp
   - 3.webp

@@ -1,3 +1,4 @@
+import { Icon } from "@calcom/ui/components/icon";
 import { useRouter } from "next/navigation";
 
 import type { IOutOfOfficeData } from "@calcom/features/availability/lib/getUserAvailability";
@@ -24,7 +25,6 @@ export const OutOfOfficeInSlots = (props: IOutOfOfficeInSlotsProps) => {
   const {
     fromUser,
     toUser,
-    emoji = "🏝️",
     reason,
     borderDashed = true,
     date,
@@ -50,7 +50,7 @@ export const OutOfOfficeInSlots = (props: IOutOfOfficeInSlotsProps) => {
           borderDashed && "border-dashed"
         )}>
         <div className="bg-emphasis flex h-14 w-14 flex-col items-center justify-center rounded-full">
-          <span className="m-auto text-center text-lg">{emoji}</span>
+          <Icon name="calendar-x-2" className="text-subtle h-6 w-6" />
         </div>
         <div className="stack-y-2 max-h-[300px] w-full overflow-y-auto text-center">
           {isHoliday ? (

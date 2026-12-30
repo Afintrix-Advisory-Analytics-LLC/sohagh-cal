@@ -14,8 +14,7 @@ export function SchedulerHeading() {
   return (
     <header className="flex flex-none flex-col justify-between py-4 sm:flex-row sm:items-center">
       <h1 className="text-emphasis text-xl font-semibold">
-        {startDate.format("MMM DD")}-{endDate.format("DD")}
-        <span className="text-subtle">,{startDate.format("YYYY")}</span>
+        {startDate.format("MM/DD/YY")} - {endDate.format("MM/DD/YY")}
       </h1>
       <div className="flex items-center space-x-2 rtl:space-x-reverse">
         {/* TODO: Renable when we have daily/mobile support */}

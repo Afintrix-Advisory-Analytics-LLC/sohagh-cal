@@ -1,3 +1,4 @@
+import { easternDate } from "@calcom/lib/afintrixDates";
 import Link from "next/link";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -126,7 +127,7 @@ export default function ApiKeyDialogForm({
             <span className="text-muted text-sm">
               {apiKeyDetails.neverExpires
                 ? t("never_expires")
-                : `${t("expires")} ${apiKeyDetails?.expiresAt?.toLocaleDateString()}`}
+                : `${t("expires")} ${easternDate(apiKeyDetails?.expiresAt)}`}
             </span>
           </div>
           <DialogFooter showDivider className="relative">
@@ -163,7 +164,7 @@ export default function ApiKeyDialogForm({
                 <Link
                   target="_blank"
                   rel="noopener noreferrer"
-                  href="https://cal.com/integrate"
+                  href="https://afintrix.com"
                   className="border-subtle relative flex w-full items-start rounded-[10px] border p-4 text-sm">
                   {t("api_key_modal_subtitle_platform")}
                 </Link>

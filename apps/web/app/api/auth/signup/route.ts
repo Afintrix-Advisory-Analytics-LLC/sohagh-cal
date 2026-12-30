@@ -28,7 +28,7 @@ async function ensureSignupIsEnabled(body: Record<string, string>) {
   const featuresRepository = new FeaturesRepository(prisma);
   const signupDisabled = await featuresRepository.checkIfFeatureIsEnabledGlobally("disable-signup");
 
-  if (process.env.NEXT_PUBLIC_DISABLE_SIGNUP === "true" || signupDisabled) {
+  if (process.env.NEXT_PUBLIC_DISABLE_SIGNUP !== "false" || signupDisabled) {
     throw new HttpError({
       statusCode: 403,
       message: "Signup is disabled",

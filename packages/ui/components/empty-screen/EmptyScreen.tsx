@@ -1,3 +1,4 @@
+import { headingCase } from "@calcom/lib/headingCase";
 import type { ReactNode } from "react";
 import React from "react";
 
@@ -71,7 +72,7 @@ export function EmptyScreen({
               icon && "mt-6",
               !description && "mb-8"
             )}>
-            {headline}
+            {headingCase(headline)}
           </h2>
           {description && (
             <div className="text-default mb-8 mt-3 text-center text-sm font-normal leading-6">

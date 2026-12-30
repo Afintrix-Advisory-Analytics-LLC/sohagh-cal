@@ -15,8 +15,8 @@ export const AppsStatus = (props: { calEvent: CalendarEvent; t: TFunction }) => 
           {props.calEvent.appsStatus.map((status) => (
             <li key={status.type} style={{ fontWeight: 400 }}>
               {status.appName}{" "}
-              {status.success >= 1 && `✅ ${status.success > 1 ? `(x${status.success})` : ""}`}
-              {status.failures >= 1 && `❌ ${status.failures > 1 ? `(x${status.failures})` : ""}`}
+              {status.success >= 1 && `- Added ${status.success > 1 ? `(x${status.success})` : ""}`}
+              {status.failures >= 1 && `- Failed ${status.failures > 1 ? `(x${status.failures})` : ""}`}
               {status.warnings && status.warnings.length >= 1 && (
                 <ul style={{ fontSize: "14px" }}>
                   {status.warnings.map((warning, i) => (

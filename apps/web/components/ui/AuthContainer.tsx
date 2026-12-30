@@ -1,35 +1,84 @@
 import classNames from "classnames";
 
-import { Logo } from "@calcom/ui/components/logo";
-
 import Loader from "@components/Loader";
 
 interface Props {
   footerText?: React.ReactNode | string;
   showLogo?: boolean;
   heading?: string;
+  text?: string;
+  lead?: string;
+  notice?: string;
   loading?: boolean;
 }
 
+const CAPABILITIES = [
+  "Custom booking pages and event types",
+  "Calendar connections and conflict checks",
+  "Custom booking questions for attendees",
+  "Booking confirmations and email reminders",
+  "Availability schedules and time zone conversion",
+  "Meeting durations and location options",
+  "Booking limits, notice periods, and buffer times",
+  "Appointment rescheduling and cancellations",
+];
+
+const POLICIES = [
+  ["Privacy Policy And Data Use Disclaimer", "privacy-policy-and-data-use-disclaimer"],
+  ["Terms of Service", "terms-of-service-policy"],
+  ["Cookies and Tracking Technologies", "cookies-and-tracking-technologies-policy"],
+  ["Accessibility Statement", "accessibility-statement-policy"],
+];
+
 export default function AuthContainer(props: React.PropsWithChildren<Props>) {
   return (
-    <div className="bg-subtle dark:bg-default flex min-h-screen flex-col justify-center py-12 sm:px-6 lg:px-8">
-      {props.showLogo && <Logo small inline={false} className="mx-auto mb-auto" />}
-
-      <div className={classNames(props.showLogo ? "text-center" : "", "sm:mx-auto sm:w-full sm:max-w-md")}>
-        {props.heading && <h2 className="font-cal text-emphasis text-center text-3xl">{props.heading}</h2>}
-      </div>
-      {props.loading && (
-        <div className="bg-cal-muted absolute z-50 flex h-screen w-full items-center">
-          <Loader />
+    <div className="afx-a">
+      <aside className="afx-a-brand">
+        <div className="afx-a-pitch">
+          <p className="afx-a-tagline">Financial Oversight, Governance, and Business Advisory Support</p>
+          <div className="afx-a-app">
+            <h2>Appointment Scheduling and Booking Management</h2>
+            <p>Coordinate consultations and meetings with clients and team members.</p>
+            <ul className="afx-a-caps">
+              {CAPABILITIES.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </div>
-      )}
-      <div className="mb-auto mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-default dark:bg-cal-muted border-subtle mx-2 rounded-md border px-4 py-10 sm:px-10">
-          {props.children}
+      </aside>
+      <main className="afx-a-main">
+        <div className="afx-a-col">
+          <img className="afx-a-logo" src="/afintrix/logo-full.png" alt="Afintrix" />
+          {(props.heading || props.text) && (
+            <div className="afx-a-intro">
+              {props.heading && <h1>{props.heading}</h1>}
+              {props.text && <p>{props.text}</p>}
+            </div>
+          )}
+          {props.loading && (
+            <div className="bg-cal-muted absolute z-50 flex h-screen w-full items-center">
+              <Loader />
+            </div>
+          )}
+          <div className="afx-a-card">
+            {props.lead && <p className="afx-a-lead">{props.lead}</p>}
+            {props.notice && <p className="afx-a-notice">{props.notice}</p>}
+            <div className={classNames((props.lead || props.notice) && "afx-a-form")}>{props.children}</div>
+          </div>
+          {props.footerText && <div className="afx-a-extra">{props.footerText}</div>}
+          <footer className="afx-a-foot">
+            <p>Copyright &copy; 2026 Afintrix Advisory Analytics &middot; Powered by Afintrix</p>
+            <nav aria-label="Policies">
+              {POLICIES.map(([label, path]) => (
+                <a key={path} href={`https://afintrix.com/${path}/`} target="_blank" rel="noreferrer">
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </footer>
         </div>
-        <div className="text-default mt-8 text-center text-sm">{props.footerText}</div>
-      </div>
+      </main>
     </div>
   );
 }

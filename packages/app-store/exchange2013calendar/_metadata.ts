@@ -11,10 +11,10 @@ export const metadata = {
   categories: ["calendar"],
   label: "Exchange Calendar",
   logo: "icon.svg",
-  publisher: "Cal.diy",
+  publisher: "Afintrix",
   slug: "exchange2013-calendar",
-  url: "https://cal.com/",
-  email: "help@cal.com",
+  url: "https://afintrix.com",
+  email: "support@afintrix.com",
   dirName: "exchange2013calendar",
   isOAuth: false,
 } as AppMeta;

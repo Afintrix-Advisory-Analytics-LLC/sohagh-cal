@@ -45,7 +45,7 @@ export const BaseScheduledEmail = (
     name: props.calEvent.team?.name || props.calEvent.organizer.name,
     date: `${getRecipientStart("h:mma")} - ${getRecipientEnd("h:mma")}, ${t(
       getRecipientStart("dddd").toLowerCase()
-    )}, ${t(getRecipientStart("MMMM").toLowerCase())} ${getRecipientStart("D, YYYY")}`,
+    )}, ${getRecipientStart("MM/DD/YY")}`,
     interpolation: { escapeValue: false },
   });
 

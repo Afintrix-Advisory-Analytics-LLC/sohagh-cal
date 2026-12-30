@@ -3,25 +3,13 @@ import { loadTranslations } from "@calcom/i18n/server";
 import { IconSprites } from "@calcom/ui/components/icon";
 import { buildLegacyRequest } from "@lib/buildLegacyCtx";
 import { dir } from "i18next";
-import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
-import Script from "next/script";
 import type React from "react";
 
 import "../styles/globals.css";
 import { AppRouterI18nProvider } from "./AppRouterI18nProvider";
 import { Providers } from "./providers";
 import { SpeculationRules } from "./SpeculationRules";
-
-const interFont = Inter({ subsets: ["latin"], variable: "--font-sans", preload: true, display: "swap" });
-const calFont = localFont({
-  src: "../fonts/CalSans-SemiBold.woff2",
-  variable: "--font-cal",
-  preload: true,
-  display: "block",
-  weight: "600",
-});
 
 export const viewport = {
   width: "device-width",
@@ -32,11 +20,11 @@ export const viewport = {
   themeColor: [
     {
       media: "(prefers-color-scheme: light)",
-      color: "#f9fafb",
+      color: "#F6F7FB",
     },
     {
       media: "(prefers-color-scheme: dark)",
-      color: "#1C1C1C",
+      color: "#0c101a",
     },
   ],
 };
@@ -46,11 +34,6 @@ export const metadata = {
     icon: "/api/logo?type=favicon-32",
     apple: "/api/logo?type=apple-touch-icon",
     other: [
-      {
-        rel: "icon-mask",
-        url: "/safari-pinned-tab.svg",
-        color: "#000000",
-      },
       {
         url: "/api/logo?type=favicon-16",
         sizes: "16x16",
@@ -65,12 +48,7 @@ export const metadata = {
   },
   manifest: "/site.webmanifest",
   other: {
-    "application-TileColor": "#ff0000",
-  },
-  twitter: {
-    site: "@calcom",
-    creator: "@calcom",
-    card: "summary_large_image",
+    "application-TileColor": "#121CA4",
   },
   robots: {
     index: true,
@@ -116,19 +94,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head nonce={nonce}>
         <style>{`
           :root {
-            --font-sans: ${interFont.style.fontFamily.replace(/\'/g, "")}, system-ui;
-            --font-cal: ${calFont.style.fontFamily.replace(/\'/g, "")};
+            --font-sans: "Poppins", Arial, sans-serif;
+            --font-cal: "Montserrat", Arial, sans-serif;
           }
         `}</style>
-        {process.env.NODE_ENV === "development" && (
-          <Script
-            src="//unpkg.com/react-grab/dist/index.global.js"
-            crossOrigin="anonymous"
-            strategy="beforeInteractive"
-            data-options='{"activationKey":"Meta+c"}'
-          />
-        )}
-      </head>
+              </head>
       <body
         className="dark:bg-default bg-subtle antialiased"
         style={

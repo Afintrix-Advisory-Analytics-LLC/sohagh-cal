@@ -19,6 +19,8 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+const SELF = `http://127.0.0.1:${process.env.PORT || 3000}`;
+
 const log = logger.getSubLogger({ prefix: ["[api/logo]"] });
 
 function removePort(url: string) {
@@ -59,45 +61,45 @@ type LogoTypeDefinition = {
 
 const logoDefinitions: Record<LogoType, LogoTypeDefinition> = {
   logo: {
-    fallback: `${WEBAPP_URL}${LOGO}`,
+    fallback: `${SELF}${LOGO}`,
     source: "appLogo",
   },
   icon: {
-    fallback: `${WEBAPP_URL}${LOGO_ICON}`,
+    fallback: `${SELF}${LOGO_ICON}`,
     source: "appIconLogo",
   },
   "favicon-16": {
-    fallback: `${WEBAPP_URL}${FAVICON_16}`,
+    fallback: `${SELF}${FAVICON_16}`,
     w: 16,
     h: 16,
     source: "appIconLogo",
   },
   "favicon-32": {
-    fallback: `${WEBAPP_URL}${FAVICON_32}`,
+    fallback: `${SELF}${FAVICON_32}`,
     w: 32,
     h: 32,
     source: "appIconLogo",
   },
   "apple-touch-icon": {
-    fallback: `${WEBAPP_URL}${APPLE_TOUCH_ICON}`,
+    fallback: `${SELF}${APPLE_TOUCH_ICON}`,
     w: 180,
     h: 180,
     source: "appLogo",
   },
   mstile: {
-    fallback: `${WEBAPP_URL}${MSTILE_ICON}`,
+    fallback: `${SELF}${MSTILE_ICON}`,
     w: 150,
     h: 150,
     source: "appLogo",
   },
   "android-chrome-192": {
-    fallback: `${WEBAPP_URL}${ANDROID_CHROME_ICON_192}`,
+    fallback: `${SELF}${ANDROID_CHROME_ICON_192}`,
     w: 192,
     h: 192,
     source: "appLogo",
   },
   "android-chrome-256": {
-    fallback: `${WEBAPP_URL}${ANDROID_CHROME_ICON_256}`,
+    fallback: `${SELF}${ANDROID_CHROME_ICON_256}`,
     w: 256,
     h: 256,
     source: "appLogo",
@@ -183,7 +185,7 @@ async function getHandler(request: NextRequest) {
   const [subdomain] = domains;
   const teamLogos = await getTeamLogos(subdomain, isValidOrgDomain);
 
-  // Resolve all icon types to team logos, falling back to Cal.diy defaults.
+  // Resolve all icon types to team logos, falling back to Afintrix defaults.
   const type: LogoType = parsedQuery?.type && isValidLogoType(parsedQuery.type) ? parsedQuery.type : "logo";
   const logoDefinition = logoDefinitions[type];
   const filteredLogo = teamLogos[logoDefinition.source] ?? logoDefinition.fallback;
@@ -192,7 +194,7 @@ async function getHandler(request: NextRequest) {
     let response: Response;
 
     // Internal URLs (fallbacks from WEBAPP_URL) are trusted
-    if (isTrustedInternalUrl(filteredLogo, WEBAPP_URL)) {
+    if (filteredLogo === logoDefinition.fallback || isTrustedInternalUrl(filteredLogo, WEBAPP_URL)) {
       response = await fetch(filteredLogo);
     }
     // External URLs (including data URLs) need SSRF validation

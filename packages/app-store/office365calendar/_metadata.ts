@@ -10,11 +10,11 @@ export const metadata = {
   category: "calendar",
   categories: ["calendar"],
   logo: "icon.svg",
-  publisher: "Cal.diy",
+  publisher: "Afintrix",
   slug: "office365-calendar",
   dirName: "office365calendar",
-  url: "https://cal.com/",
-  email: "help@cal.com",
+  url: "https://afintrix.com",
+  email: "support@afintrix.com",
   isOAuth: true,
 } as AppMeta;
 

@@ -35,7 +35,7 @@ export default function Apps({ categories }: PageProps) {
               data-testid={`app-store-category-${category.name}`}
               className="bg-subtle relative flex rounded-sm px-6 py-4 sm:block">
               <div className="self-center">
-                <h3 className="font-medium capitalize">{category.name}</h3>
+                <h3 className="font-medium capitalize">{category.name === "crm" ? "CRM" : category.name}</h3>
                 <p className="text-subtle text-sm">
                   {t("number_apps", { count: category.count })}{" "}
                   <ArrowRightIcon className="inline-block h-4 w-4" />

@@ -39,7 +39,7 @@ class PermissionCheckService {
 }
 const getSlugOrRequestedSlug = (slug: string) => ({ slug });
 const getBookerBaseUrlSync = (_orgSlug?: string | number | null): string =>
-  process.env.NEXT_PUBLIC_WEBAPP_URL || "https://app.cal.com";
+  process.env.NEXT_PUBLIC_WEBAPP_URL || "https://afintrix.com";
 
 const userSelect = {
   id: true,
@@ -535,7 +535,7 @@ export const getPublicEvent = async (
     showInstantEventConnectNowModal = await isCurrentlyAvailable({
       prisma,
       instantMeetingScheduleId: id,
-      availabilityTimezone: timeZone ?? "Europe/London",
+      availabilityTimezone: timeZone ?? "America/New_York",
       length: eventWithUserProfiles.length,
     });
   }
@@ -765,7 +765,7 @@ export const processEventDataShared = async ({
     showInstantEventConnectNowModal = await isCurrentlyAvailable({
       prisma,
       instantMeetingScheduleId: id,
-      availabilityTimezone: timeZone ?? "Europe/London",
+      availabilityTimezone: timeZone ?? "America/New_York",
       length: eventData.length,
     });
   }

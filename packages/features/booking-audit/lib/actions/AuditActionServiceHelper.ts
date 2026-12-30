@@ -80,6 +80,6 @@ export class AuditActionServiceHelper<
    * @returns Formatted datetime string
    */
   static formatDateTimeInTimeZone(date: string | number, timeZone: string = "UTC"): string {
-    return formatInTimeZone(new Date(date), timeZone, "yyyy-MM-dd HH:mm:ss");
+    return formatInTimeZone(new Date(date), timeZone, "MM/dd/yy h:mmaaa");
   }
 }

@@ -72,7 +72,7 @@ export const useSubmitPersonalOnboarding = () => {
       if (!hasOrgModalFlag) {
         // Only set personal modal flag if org modal flag is not set
         setShowWelcomeToCalcomModalFlag();
-        router.push("/event-types?welcomeToCalcomModal=true");
+        router.push("/event-types?welcome=true");
       } else {
         // Org modal flag exists - redirect to event-types without personal modal query param
         // The org modal will show via sessionStorage check

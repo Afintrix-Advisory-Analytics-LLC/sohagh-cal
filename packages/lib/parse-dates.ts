@@ -1,3 +1,4 @@
+import { afxDateFormat } from "./afintrixDates";
 import { RRule } from "rrule";
 
 import type { Dayjs } from "@calcom/dayjs";
@@ -23,8 +24,9 @@ const processDate = (
       : options?.selectedTimeFormat || detectBrowserTimeFormat
   );
   return `${formattedTime}, ${dayjs(date)
-    .toDate()
-    .toLocaleString(language, { dateStyle: "full", timeZone })}`;
+    .tz(timeZone)
+    .locale(language)
+    .format("dddd, MM/DD/YY")}`;
 };
 
 export const parseDate = (
@@ -68,11 +70,8 @@ export const parseDateTimeWithTimeZone = (
       delete timeOptions.hour12;
     }
   }
-  const formattedDate = new Date(date).toLocaleDateString(language, dateOptions);
-  const formattedTime = new Date(date)
-    .toLocaleTimeString(language, timeOptions)
-    .replace(" ", "")
-    .toLowerCase();
+  const formattedDate = afxDateFormat(language, dateOptions).format(date);
+  const formattedTime = afxDateFormat(language, timeOptions).format(date);
   return `${formattedTime}, ${formattedDate}`;
 };
 

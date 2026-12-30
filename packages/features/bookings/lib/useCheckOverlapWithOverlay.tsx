@@ -31,7 +31,7 @@ export function useCheckOverlapWithOverlay({
         selectedEndTime > busyDateStart;
 
       // Busy times spanning several days need the date, the time alone would be ambiguous
-      const timeFormat = busyDateStart.isSame(busyDateEnd, "day") ? "HH:mm" : "MMM D, HH:mm";
+      const timeFormat = busyDateStart.isSame(busyDateEnd, "day") ? "h:mma" : "MM/DD/YY h:mma";
       overlappingTimeStart = isOverlapping ? busyDateStart.format(timeFormat) : null;
       overlappingTimeEnd = isOverlapping ? busyDateEnd.format(timeFormat) : null;
       overlappingTitle = isOverlapping ? (busyDate.title ?? null) : null;

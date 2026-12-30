@@ -34,12 +34,7 @@ export function TroubleshooterHeader({ extraDays, isMobile }: { extraDays: numbe
   const FormattedSelectedDateRange = () => {
     return (
       <h3 className="min-w-[150px] text-base font-semibold leading-4">
-        {formattedMonth.format(selectedDate.toDate())} {selectedDate.format("D")}
-        {!isSameYear() && <span className="text-subtle">, {selectedDate.format("YYYY")} </span>}-{" "}
-        {!isSameMonth() && formattedMonth.format(endDate.toDate())} {endDate.format("D")},{" "}
-        <span className="text-subtle">
-          {isSameYear() ? selectedDate.format("YYYY") : endDate.format("YYYY")}
-        </span>
+        {selectedDate.format("MM/DD/YY")} - {endDate.format("MM/DD/YY")}
       </h3>
     );
   };

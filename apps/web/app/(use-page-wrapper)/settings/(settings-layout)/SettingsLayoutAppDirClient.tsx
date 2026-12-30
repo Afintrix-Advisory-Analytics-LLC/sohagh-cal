@@ -118,11 +118,6 @@ const getTabs = (
           href: "/settings/developer/api-keys",
           trackingMetadata: { section: "developer", page: "api_keys" },
         },
-        {
-          name: "api_docs",
-          href: "/docs",
-          trackingMetadata: { section: "developer", page: "api_docs" },
-        },
         // TODO: Add profile level for embeds
         // { name: "embeds", href: "/v2/settings/developer/embeds" },
       ],
@@ -170,11 +165,6 @@ const getTabs = (
           href: "/settings/organizations/dsync",
           trackingMetadata: { section: "organization", page: "directory_sync" },
         },
-        {
-          name: "api_docs",
-          href: "/docs",
-          trackingMetadata: { section: "organization", page: "api_docs" },
-        },
         ...(HAS_ORG_OPT_IN_FEATURES
           ? [
               {
@@ -196,11 +186,6 @@ const getTabs = (
           name: "features",
           href: "/settings/admin/flags",
           trackingMetadata: { section: "admin", page: "features" },
-        },
-        {
-          name: "license",
-          href: "/auth/setup?step=1",
-          trackingMetadata: { section: "admin", page: "license" },
         },
         {
           name: "apps",

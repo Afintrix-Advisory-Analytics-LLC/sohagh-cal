@@ -1,3 +1,4 @@
+import { afxDateFormat } from "@calcom/lib/afintrixDates";
 import { LearnMoreLink } from "@calcom/features/eventtypes/components/LearnMoreLink";
 import { getDefinedBufferTimes } from "@calcom/features/eventtypes/lib/getDefinedBufferTimes";
 import type {
@@ -664,7 +665,7 @@ export const EventLimitsTab = ({ eventType, customClassNames }: EventLimitsTabPr
                 <LearnMoreLink
                   t={t}
                   i18nKey="limit_booking_frequency_description"
-                  href="https://cal.com/help/event-types/booking-frequency"
+                  href="https://afintrix.com"
                 />
               }
               checked={isChecked}
@@ -801,7 +802,7 @@ export const EventLimitsTab = ({ eventType, customClassNames }: EventLimitsTabPr
                 <LearnMoreLink
                   t={t}
                   i18nKey="limit_future_bookings_description"
-                  href="https://cal.com/help/event-types/limit-future-bookings"
+                  href="https://afintrix.com"
                 />
               }
               {...periodTypeLocked}
@@ -892,8 +893,8 @@ export const EventLimitsTab = ({ eventType, customClassNames }: EventLimitsTabPr
               {...formMethods.register("offsetStart", { setValueAs: (value) => Number(value) })}
               addOnSuffix={t("minutes")}
               hint={t("offset_start_description", {
-                originalTime: offsetOriginalTime.toLocaleTimeString(i18n.language, { timeStyle: "short" }),
-                adjustedTime: offsetAdjustedTime.toLocaleTimeString(i18n.language, { timeStyle: "short" }),
+                originalTime: afxDateFormat(i18n.language, { timeStyle: "short" }).format(offsetOriginalTime),
+                adjustedTime: afxDateFormat(i18n.language, { timeStyle: "short" }).format(offsetAdjustedTime),
               })}
             />
           </div>

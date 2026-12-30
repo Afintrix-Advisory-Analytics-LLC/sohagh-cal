@@ -423,7 +423,7 @@ const Locations: React.FC<LocationsProps> = ({
             components={[
               <Link
                 key="cant_find_the_right_conferencing_app_visit_our_app_store"
-                className="cursor-pointer text-blue-500 underline"
+                className="text-emphasis cursor-pointer underline"
                 href="/apps/categories/conferencing">
                 App Store
               </Link>,

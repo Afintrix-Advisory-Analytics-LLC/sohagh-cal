@@ -99,8 +99,7 @@ const Day = ({
       data-disabled={disabled}
       disabled={disabled}
       {...props}>
-      {away && <span data-testid="away-emoji">{emoji}</span>}
-      {!away && date.date()}
+      {date.date()}
       {date.isToday() && (
         <span
           className={classNames(
@@ -129,7 +128,7 @@ const Day = ({
             disabled && "bg-emphasis"
           )}
           style={{
-            fontSize: "10px",
+            fontSize: "11px",
             lineHeight: "13px",
             padding: disabled ? "0 3px" : "3px 3px 3px 4px",
           }}>

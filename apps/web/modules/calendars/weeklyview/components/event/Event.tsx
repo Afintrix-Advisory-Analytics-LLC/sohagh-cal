@@ -74,7 +74,7 @@ export function Event({
   const Component = onEventClick ? "button" : "div";
 
   // Events spanning several days need the date, the time alone would be ambiguous
-  const timeFormat = dayjs(event.start).isSame(event.end, "day") ? "HH:mm" : "MMM D, HH:mm";
+  const timeFormat = dayjs(event.start).isSame(event.end, "day") ? "h:mma" : "MM/DD/YY h:mma";
   const eventTime = `${dayjs(event.start).format(timeFormat)} - ${dayjs(event.end).format(timeFormat)}`;
 
   const dayOfWeek = dayjs(event.start).day();
@@ -139,7 +139,7 @@ export function Event({
               )}>
               <span>{event.title}</span>
               {!event.options?.hideTime && (
-                <p className="text-subtle mt-1 w-full whitespace-nowrap text-left text-[10px] leading-none">
+                <p className="text-subtle mt-1 w-full whitespace-nowrap text-left text-[11px] leading-none">
                   {eventTime}
                 </p>
               )}
@@ -149,12 +149,12 @@ export function Event({
             <p className={classNames("shrink-0 whitespace-nowrap text-left leading-4")}>{event.title}</p>
           )}
           {displayType !== "single-line" && !event.options?.hideTime && (
-            <p className="text-subtle mt-1 whitespace-nowrap text-left text-[10px] leading-none">
+            <p className="text-subtle mt-1 whitespace-nowrap text-left text-[11px] leading-none">
               {eventTime}
             </p>
           )}
           {displayType === "full" && event.description && (
-            <p className="text-subtle mt-1 text-left text-[10px] leading-none">{event.description}</p>
+            <p className="text-subtle mt-1 text-left text-[11px] leading-none">{event.description}</p>
           )}
         </div>
       </Component>

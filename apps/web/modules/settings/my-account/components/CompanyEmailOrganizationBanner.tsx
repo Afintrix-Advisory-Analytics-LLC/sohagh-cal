@@ -1,5 +1,6 @@
 "use client";
 
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import posthog from "posthog-js";
 
@@ -17,6 +18,7 @@ export const CompanyEmailOrganizationBanner = ({ onDismissAction }: CompanyEmail
   const { t } = useLocale();
   const router = useRouter();
   const flags = useFlagMap();
+  const licensed = !!useSession().data?.hasValidLicense;
 
   const handleLearnMore = () => {
     const redirectPath = flags["onboarding-v3"]
@@ -33,7 +35,7 @@ export const CompanyEmailOrganizationBanner = ({ onDismissAction }: CompanyEmail
     onDismissAction();
   };
 
-  if (!flags["onboarding-v3"]) {
+  if (!flags["onboarding-v3"] || !licensed) {
     return null;
   }
 

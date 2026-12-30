@@ -13,7 +13,7 @@ import { preserveLocalTime } from "@calcom/features/data-table/lib/preserveLocal
 import type { DateRangeFilterOptions, FilterableColumn } from "@calcom/features/data-table/lib/types";
 import { ColumnFilterType, ZDateRangeFilterValue } from "@calcom/features/data-table/lib/types";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
-import { CURRENT_TIMEZONE } from "@calcom/lib/timezoneConstants";
+import { BROWSER_TIMEZONE } from "@calcom/lib/timezoneConstants";
 import type { FilterType } from "@calcom/types/data-table";
 import classNames from "@calcom/ui/classNames";
 import { Badge } from "@calcom/ui/components/badge";
@@ -77,10 +77,10 @@ export const DateRangeFilter = ({
       if (!options?.convertToTimeZone) {
         return timestamp;
       }
-      if (!givenTimeZone || CURRENT_TIMEZONE === givenTimeZone) {
+      if (!givenTimeZone || BROWSER_TIMEZONE === givenTimeZone) {
         return timestamp;
       }
-      return preserveLocalTime(timestamp, CURRENT_TIMEZONE, givenTimeZone);
+      return preserveLocalTime(timestamp, BROWSER_TIMEZONE, givenTimeZone);
     },
     [options?.convertToTimeZone, givenTimeZone]
   );
@@ -154,12 +154,12 @@ export const DateRangeFilter = ({
 
   let customButtonLabel = t("date_range");
   if (startDate && endDate) {
-    customButtonLabel = `${format(startDate.toDate(), "LLL dd, y")} - ${format(
+    customButtonLabel = `${format(startDate.toDate(), "MM/dd/yy")} - ${format(
       endDate.toDate(),
-      "LLL dd, y"
+      "MM/dd/yy"
     )}`;
   } else if (startDate) {
-    customButtonLabel = `${format(startDate.toDate(), "LLL dd, y")} - ?`;
+    customButtonLabel = `${format(startDate.toDate(), "MM/dd/yy")} - ?`;
   }
 
   const selectedValue = isCustomPreset

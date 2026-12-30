@@ -14,10 +14,10 @@ export const metadata = {
   title: "Google Meet",
   variant: "conferencing",
   logo: "logo.webp",
-  publisher: "Cal.diy",
-  url: "https://cal.com/",
+  publisher: "Afintrix",
+  url: "https://afintrix.com",
   isGlobal: false,
-  email: "help@cal.com",
+  email: "support@afintrix.com",
   appData: {
     location: {
       linkType: "dynamic",

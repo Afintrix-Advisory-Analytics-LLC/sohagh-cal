@@ -86,7 +86,6 @@ const GeneralView = ({ user, travelSchedules }: GeneralViewProps) => {
 
   const timeFormatOptions = [
     { value: 12, label: t("12_hour") },
-    { value: 24, label: t("24_hour") },
   ];
 
   const weekStartOptions = useMemo(

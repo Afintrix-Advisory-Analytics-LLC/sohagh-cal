@@ -49,7 +49,7 @@
   --color-brand-default: var(--cal-brand);
   --color-brand-emphasis: var(--cal-brand-emphasis);
   --color-brand-muted: var(--cal-brand-muted);
-  --color-brand-subtle: var(--cal-brand-subtle, #9CA3AF);
+  --color-brand-subtle: var(--cal-brand-subtle, #8FA0EC);
   --color-brand-accent: var(--cal-brand-accent, white);
   --color-semantic-info-subtle: var(--cal-bg-semantic-info-subtle);
   --color-semantic-info-emphasis: var(--cal-bg-semantic-info-emphasis);
@@ -79,7 +79,7 @@
   --color-error: var(--cal-bg-error);
   --color-dark-error: var(--cal-bg-dark-error);
   --color-launch-dark: var(--cal-bg-launch-dark);
-  --color-black: #111111;
+  --color-black: #0E1340;
   --color-darkgray-50: var(--color-gray-50);
   --color-darkgray-100: var(--color-gray-100);
   --color-darkgray-200: var(--color-gray-200);
@@ -134,27 +134,27 @@
   --text-color-brand: var(--cal-brand-text);
 
   /* Default Ring Color */
-  --default-ring-color: rgb(59 130 246 / 0.5);
+  --default-ring-color: rgba(30, 57, 214, 0.5);
 
   /* Cal.diy Box Shadows */
   --shadow-dropdown: var(--shadow-dropdown);
   --shadow-switch-thumb: var(--shadow-switch-thumb);
-  --shadow-solid-gray-rested: var(--shadow-solid-gray-rested);
-  --shadow-solid-gray-hover: var(--shadow-solid-gray-hover);
-  --shadow-solid-gray-active: var(--shadow-solid-gray-active);
+  --shadow-solid-gray-rested: 0 0 transparent;
+  --shadow-solid-gray-hover: 0 0 transparent;
+  --shadow-solid-gray-active: 0 0 transparent;
   --shadow-outline-gray-rested: var(--shadow-outline-gray-rested);
   --shadow-outline-gray-hover: var(--shadow-outline-gray-hover);
   --shadow-outline-gray-active: var(--shadow-outline-gray-active);
-  --shadow-outline-gray-focused: var(--shadow-outline-gray-focused);
+  --shadow-outline-gray-focused: 0 0 0 3px rgba(30, 57, 214, 0.16);
   --shadow-outline-red-rested: var(--shadow-outline-red-rested);
   --shadow-outline-red-hover: var(--shadow-outline-red-hover);
   --shadow-outline-red-active: var(--shadow-outline-red-active);
   --shadow-elevation-low: var(--shadow-elevation-low);
-  --shadow-button-solid-brand-default: var(--shadow-button-solid-brand-default);
-  --shadow-button-solid-brand-hover: var(--shadow-button-solid-brand-hover);
-  --shadow-button-solid-brand-active: var(--shadow-button-solid-brand-active);
-  --shadow-button-solid-brand-focused: var(--shadow-button-solid-brand-focused);
-  --shadow-button-outline-red-focused: var(--shadow-button-outline-red-focused);
+  --shadow-button-solid-brand-default: 0 0 transparent;
+  --shadow-button-solid-brand-hover: 0 0 transparent;
+  --shadow-button-solid-brand-active: 0 0 transparent;
+  --shadow-button-solid-brand-focused: 0 0 0 3px rgba(30, 57, 214, 0.16);
+  --shadow-button-outline-red-focused: 0 0 0 3px rgba(192, 57, 43, 0.16);
 
   /* Cal.diy Fill Colors */
   --fill-emphasis: var(--fill-emphasis);
@@ -239,119 +239,119 @@
   --radius-none: 0px;
 
   /* Background Standard */
-  --cal-bg-emphasis: hsla(220, 13%, 91%, 1);
-  --cal-bg: hsla(0, 0%, 100%, 1);
-  --cal-bg-subtle: hsla(220, 14%, 94%, 1);
-  --cal-bg-muted: hsla(210, 20%, 97%, 1);
-  --cal-bg-inverted: hsla(210, 30%, 4%, 1);
+  --cal-bg-emphasis: #E4E7F0;
+  --cal-bg: #FFFFFF;
+  --cal-bg-subtle: #EEF0F6;
+  --cal-bg-muted: #F6F7FB;
+  --cal-bg-inverted: #0E1340;
 
   /* Background Primary */
-  --cal-bg-primary: hsla(214, 30%, 16%, 1);
-  --cal-bg-primary-emphasis: hsla(220, 6%, 25%, 1);
-  --cal-bg-primary-muted: hsla(220, 14%, 94%, 1);
+  --cal-bg-primary: #1E39D6;
+  --cal-bg-primary-emphasis: #0E1340;
+  --cal-bg-primary-muted: #EEF1FD;
 
   /* Background Brand */
-  --cal-bg-brand: hsla(214, 30%, 16%, 1);
-  --cal-bg-brand-emphasis: hsla(220, 6%, 25%, 1);
-  --cal-bg-brand-muted: hsla(220, 14%, 94%, 1);
+  --cal-bg-brand: #1E39D6;
+  --cal-bg-brand-emphasis: #0E1340;
+  --cal-bg-brand-muted: #EEF1FD;
 
   /* Background Semantic */
-  --cal-bg-semantic-info-subtle: hsla(212, 88%, 97%, 1);
-  --cal-bg-semantic-info-emphasis: hsla(236, 80%, 25%, 1);
-  --cal-bg-semantic-success-subtle: hsla(167, 54%, 93%, 1);
-  --cal-bg-semantic-success-emphasis: hsla(158, 74%, 38%, 1);
-  --cal-bg-semantic-attention-subtle: hsla(34, 100%, 92%, 1);
-  --cal-bg-semantic-attention-emphasis: hsla(15, 79%, 34%, 1);
-  --cal-bg-semantic-error-subtle: hsla(0, 93%, 94%, 1);
-  --cal-bg-semantic-error-emphasis: hsla(0, 63%, 24%, 1);
+  --cal-bg-semantic-info-subtle: #EEF1FD;
+  --cal-bg-semantic-info-emphasis: #1E39D6;
+  --cal-bg-semantic-success-subtle: #ECF7F0;
+  --cal-bg-semantic-success-emphasis: #15803D;
+  --cal-bg-semantic-attention-subtle: #FDF5E7;
+  --cal-bg-semantic-attention-emphasis: #B45309;
+  --cal-bg-semantic-error-subtle: #FCEEEC;
+  --cal-bg-semantic-error-emphasis: #C0392B;
 
   /* Background Visualization */
-  --cal-bg-visualization-1-subtle: hsla(326, 78%, 95%, 1);
-  --cal-bg-visualization-1-emphasis: hsla(330, 81%, 60%, 1);
-  --cal-bg-visualization-2-subtle: hsla(256, 86%, 91%, 1);
-  --cal-bg-visualization-2-emphasis: hsla(256, 85%, 57%, 1);
-  --cal-bg-visualization-3-subtle: hsla(217, 87%, 91%, 1);
-  --cal-bg-visualization-3-emphasis: hsla(235, 100%, 63%, 1);
-  --cal-bg-visualization-4-subtle: hsla(167, 54%, 93%, 1);
-  --cal-bg-visualization-4-emphasis: hsla(158, 74%, 38%, 1);
-  --cal-bg-visualization-5-subtle: hsla(55, 97%, 88%, 1);
-  --cal-bg-visualization-5-emphasis: hsla(45, 93%, 47%, 1);
-  --cal-bg-visualization-6-subtle: hsla(34, 100%, 92%, 1);
-  --cal-bg-visualization-6-emphasis: hsla(25, 95%, 53%, 1);
-  --cal-bg-visualization-7-subtle: hsla(0, 96%, 89%, 1);
-  --cal-bg-visualization-7-emphasis: hsla(0, 84%, 60%, 1);
+  --cal-bg-visualization-1-subtle: #EEF1FD;
+  --cal-bg-visualization-1-emphasis: #1E39D6;
+  --cal-bg-visualization-2-subtle: #FDF5E7;
+  --cal-bg-visualization-2-emphasis: #D5AA55;
+  --cal-bg-visualization-3-subtle: #E4E7F0;
+  --cal-bg-visualization-3-emphasis: #0E1340;
+  --cal-bg-visualization-4-subtle: #EEF1FD;
+  --cal-bg-visualization-4-emphasis: #8FA0EC;
+  --cal-bg-visualization-5-subtle: #FDF5E7;
+  --cal-bg-visualization-5-emphasis: #B78023;
+  --cal-bg-visualization-6-subtle: #EEF0F6;
+  --cal-bg-visualization-6-emphasis: #70788F;
+  --cal-bg-visualization-7-subtle: #FCEEEC;
+  --cal-bg-visualization-7-emphasis: #C0392B;
 
   /* Legacy Background Components */
-  --cal-bg-info: hsla(221, 91%, 93%, 1);
-  --cal-bg-success: hsla(142, 76%, 94%, 1);
-  --cal-bg-attention: hsla(33, 100%, 92%, 1);
-  --cal-bg-error: hsla(3, 66%, 93%, 1);
-  --cal-bg-dark-error: hsla(2, 55%, 30%, 1);
-  --cal-bg-launch-dark: hsla(242, 53%, 10%, 1);
+  --cal-bg-info: #EEF1FD;
+  --cal-bg-success: #ECF7F0;
+  --cal-bg-attention: #FDF5E7;
+  --cal-bg-error: #FCEEEC;
+  --cal-bg-dark-error: #C0392B;
+  --cal-bg-launch-dark: #0E1340;
 
   /* Borders */
-  --cal-border-emphasis: hsla(218, 11%, 65%, 1);
-  --cal-border: hsla(216, 12%, 84%, 1);
-  --cal-border-subtle: hsla(220, 13%, 91%, 1);
-  --cal-border-muted: hsla(220, 14%, 94%, 1);
-  --cal-border-error: hsla(0, 96%, 89%, 1);
-  --cal-border-semantic-error: hsla(0, 96%, 89%, 1);
-  --cal-border-semantic-attention-subtle: hsla(32, 98%, 83%, 1);
-  --cal-border-semantic-error-subtle: hsla(0, 96%, 89%, 1);
+  --cal-border-emphasis: #9AA0B8;
+  --cal-border: #C9CEDF;
+  --cal-border-subtle: #E4E7F0;
+  --cal-border-muted: #EEF0F6;
+  --cal-border-error: #C0392B;
+  --cal-border-semantic-error: #C0392B;
+  --cal-border-semantic-attention-subtle: #D5AA55;
+  --cal-border-semantic-error-subtle: #FCEEEC;
   --cal-border-booker: var(--cal-border-subtle);
 
   /* Content/Text Standard */
-  --cal-text-emphasis: hsla(210, 30%, 4%, 1);
-  --cal-text: hsla(220, 6%, 25%, 1);
-  --cal-text-subtle: hsla(220, 9%, 46%, 1);
-  --cal-text-muted: hsla(218, 11%, 65%, 1);
-  --cal-text-inverted: hsla(0, 0%, 100%, 1);
+  --cal-text-emphasis: #0E1340;
+  --cal-text: #393A56;
+  --cal-text-subtle: #70788F;
+  --cal-text-muted: #9AA0B8;
+  --cal-text-inverted: #FFFFFF;
 
   /* Content/Text Semantic */
-  --cal-text-semantic-info: hsla(236, 80%, 25%, 1);
-  --cal-text-semantic-success: hsla(150, 84%, 22%, 1);
-  --cal-text-semantic-attention: hsla(15, 79%, 34%, 1);
-  --cal-text-semantic-error: hsla(0, 63%, 24%, 1);
+  --cal-text-semantic-info: #1E39D6;
+  --cal-text-semantic-success: #15803D;
+  --cal-text-semantic-attention: #B45309;
+  --cal-text-semantic-error: #C0392B;
 
   /* Content/Text Visualization */
-  --cal-text-visualization-1: hsla(332, 79%, 25%, 1);
-  --cal-text-visualization-2: hsla(270, 91%, 25%, 1);
-  --cal-text-visualization-3: hsla(217, 91%, 25%, 1);
-  --cal-text-visualization-4: hsla(142, 71%, 25%, 1);
-  --cal-text-visualization-5: hsla(45, 93%, 25%, 1);
-  --cal-text-visualization-6: hsla(24, 95%, 25%, 1);
-  --cal-text-visualization-7: hsla(0, 84%, 25%, 1);
+  --cal-text-visualization-1: #121CA4;
+  --cal-text-visualization-2: #8A5E12;
+  --cal-text-visualization-3: #0E1340;
+  --cal-text-visualization-4: #121CA4;
+  --cal-text-visualization-5: #8A5E12;
+  --cal-text-visualization-6: #393A56;
+  --cal-text-visualization-7: #C0392B;
 
   /* Legacy Content/Text Components */
-  --cal-text-info: hsla(225, 57%, 33%, 1);
-  --cal-text-success: hsla(144, 34%, 24%, 1);
-  --cal-text-attention: hsla(16, 62%, 28%, 1);
-  --cal-text-error: hsla(0, 63%, 31%, 1);
+  --cal-text-info: #1E39D6;
+  --cal-text-success: #15803D;
+  --cal-text-attention: #B45309;
+  --cal-text-error: #C0392B;
 
   /* Brand */
-  --cal-brand: hsla(221, 39%, 11%, 1);
-  --cal-brand-emphasis: hsla(0, 0%, 6%, 1);
-  --cal-brand-text: hsla(0, 0%, 100%, 1);
+  --cal-brand: #1E39D6;
+  --cal-brand-emphasis: #0E1340;
+  --cal-brand-text: #FFFFFF;
 
   /* Box Shadows */
-  --shadow-dropdown: 0px 5px 20px 0px rgba(0, 0, 0, 0.10), 0px 10px 40px 0px rgba(0, 0, 0, 0.03);
-  --shadow-switch-thumb: 0px 0.8px 0.8px 0px rgba(0, 0, 0, 0.10), 0px 0.8px 3.2px 0px rgba(0, 0, 0, 0.08);
-  --shadow-solid-gray-rested: 0px 2px 3px 0px rgba(0, 0, 0, 0.06), 0px 1px 1px 0px rgba(0, 0, 0, 0.08), 1px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px 2px 0.4px 0px rgba(255, 255, 255, 0.16) inset, 0px -1.5px 2px 0px rgba(0, 0, 0, 0.40) inset;
-  --shadow-solid-gray-hover: 0px 2px 3px 0px rgba(0, 0, 0, 0.06), 0px 1px 1px 0px rgba(0, 0, 0, 0.08), 1px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px 2px 0.4px 0px rgba(255, 255, 255, 0.16) inset, 0px -2px 2px 0px rgba(0, 0, 0, 0.40) inset;
-  --shadow-solid-gray-active: 0px 2px 3px 0px rgba(0, 0, 0, 0.40) inset, 0px 0px 2px 1px rgba(0, 0, 0, 0.40) inset;
-  --shadow-outline-gray-rested: 0px 2px 3px 0px rgba(0, 0, 0, 0.03), 0px 2px 2px -1px rgba(0, 0, 0, 0.03);
-  --shadow-outline-gray-hover: 0px 2px 3px 0px rgba(0, 0, 0, 0.03), 0px 2px 2px -1px rgba(0, 0, 0, 0.03);
-  --shadow-outline-gray-active: 0px 2px 1px 0px rgba(0, 0, 0, 0.05) inset;
-  --shadow-outline-gray-focused: 0px 0px 0px 1px rgba(255, 255, 255, 0.20), 0px 0px 0px 2px rgba(0, 0, 0, 0.10);
-  --shadow-outline-red-rested: 0px 2px 3px 0px rgba(0, 0, 0, 0.03), 0px 2px 2px -1px rgba(0, 0, 0, 0.03);
-  --shadow-outline-red-hover: 0px 1px 1px 0px rgba(0, 0, 0, 0.06), 0px 2px 3px 0px rgba(0, 0, 0, 0.08);
-  --shadow-outline-red-active: 0px 1px 1px 0px rgba(127, 29, 29, 0.06), 0px 0px 3px 0px rgba(127, 29, 29, 0.08), 0px 2px 2px 1px rgba(127, 29, 29, 0.06) inset;
-  --shadow-elevation-low: 0px 1px 1px 0px rgba(0, 0, 0, 0.07), 0px 1px 2px 0px rgba(0, 0, 0, 0.08), 0px 2px 2px 0px rgba(0, 0, 0, 0.10), 0px 0px 8px 0px rgba(0, 0, 0, 0.05);
-  --shadow-button-solid-brand-default: 0px 2px 3px 0px rgba(0, 0, 0, 0.06), 0px 1px 1px 0px rgba(0, 0, 0, 0.08), 1px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px 2px 0.4px 0px rgba(255, 255, 255, 0.12) inset, 0px -3px 2px 0px rgba(0, 0, 0, 0.04) inset;
-  --shadow-button-solid-brand-hover: 0px 1px 1px 0px rgba(0, 0, 0, 0.10), 0px 2px 3px 0px rgba(0, 0, 0, 0.08), 1px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px -3px 2px 0px rgba(0, 0, 0, 0.10) inset, 0px 2px 0.4px 0px rgba(255, 255, 255, 0.24) inset;
-  --shadow-button-solid-brand-active: 0px 3px 1px 0px rgba(0, 0, 0, 0.10) inset, 0px 0px 2px 0px rgba(0, 0, 0, 0.10) inset;
-  --shadow-button-solid-brand-focused: 0px 0px 0px 1px rgba(255, 255, 255, 0.40), 0px 0px 0px 2px rgba(0, 0, 0, 0.20), 0px 1px 1px 0px rgba(0, 0, 0, 0.10), 0px 2px 3px 0px rgba(0, 0, 0, 0.08), 1px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px -3px 2px 0px rgba(0, 0, 0, 0.10) inset, 0px 2px 0.4px 0px rgba(255, 255, 255, 0.24) inset;
-  --shadow-button-outline-red-focused: 0px 0px 0px 1px rgba(255, 255, 255, 0.32), 0px 0px 0px 2px rgba(220, 38, 38, 0.15);
+  --shadow-dropdown: 0px 5px 20px 0px rgba(14, 19, 64, 0.10), 0px 10px 40px 0px rgba(14, 19, 64, 0.03);
+  --shadow-switch-thumb: 0px 0.8px 0.8px 0px rgba(14, 19, 64, 0.10), 0px 0.8px 3.2px 0px rgba(14, 19, 64, 0.08);
+  --shadow-solid-gray-rested: 0 0 transparent;
+  --shadow-solid-gray-hover: 0 0 transparent;
+  --shadow-solid-gray-active: 0 0 transparent;
+  --shadow-outline-gray-rested: 0px 2px 3px 0px rgba(14, 19, 64, 0.03), 0px 2px 2px -1px rgba(14, 19, 64, 0.03);
+  --shadow-outline-gray-hover: 0px 2px 3px 0px rgba(14, 19, 64, 0.03), 0px 2px 2px -1px rgba(14, 19, 64, 0.03);
+  --shadow-outline-gray-active: 0px 2px 1px 0px rgba(14, 19, 64, 0.05) inset;
+  --shadow-outline-gray-focused: 0 0 0 3px rgba(30, 57, 214, 0.16);
+  --shadow-outline-red-rested: 0px 2px 3px 0px rgba(14, 19, 64, 0.03), 0px 2px 2px -1px rgba(14, 19, 64, 0.03);
+  --shadow-outline-red-hover: 0px 1px 1px 0px rgba(14, 19, 64, 0.06), 0px 2px 3px 0px rgba(14, 19, 64, 0.08);
+  --shadow-outline-red-active: 0px 1px 1px 0px rgba(192, 57, 43, 0.06), 0px 0px 3px 0px rgba(192, 57, 43, 0.08), 0px 2px 2px 1px rgba(192, 57, 43, 0.06) inset;
+  --shadow-elevation-low: 0px 1px 1px 0px rgba(14, 19, 64, 0.07), 0px 1px 2px 0px rgba(14, 19, 64, 0.08), 0px 2px 2px 0px rgba(14, 19, 64, 0.10), 0px 0px 8px 0px rgba(14, 19, 64, 0.05);
+  --shadow-button-solid-brand-default: 0 0 transparent;
+  --shadow-button-solid-brand-hover: 0 0 transparent;
+  --shadow-button-solid-brand-active: 0 0 transparent;
+  --shadow-button-solid-brand-focused: 0 0 0 3px rgba(30, 57, 214, 0.16);
+  --shadow-button-outline-red-focused: 0 0 0 3px rgba(192, 57, 43, 0.16);
 
   /* Fill Colors */
   --fill-emphasis: var(--cal-text-emphasis, #111827);
@@ -368,94 +368,94 @@
 
 .dark {
   /* Background Standard */
-  --cal-bg-emphasis: hsla(0, 0%, 25%, 1);
-  --cal-bg: hsla(0, 0%, 6%, 1);
-  --cal-bg-subtle: hsla(0, 0%, 15%, 1);
-  --cal-bg-muted: hsla(0, 0%, 9%, 1);
-  --cal-bg-inverted: hsla(0, 0%, 98%, 1);
+  --cal-bg-emphasis: #252b3a;
+  --cal-bg: #0c101a;
+  --cal-bg-subtle: #181e2c;
+  --cal-bg-muted: #131826;
+  --cal-bg-inverted: #f7f8fb;
 
   /* Background Primary */
-  --cal-bg-primary: hsla(0, 0%, 96%, 1);
-  --cal-bg-primary-emphasis: hsla(0, 0%, 64%, 1);
-  --cal-bg-primary-muted: hsla(0, 0%, 15%, 1);
+  --cal-bg-primary: #1E39D6;
+  --cal-bg-primary-emphasis: #121CA4;
+  --cal-bg-primary-muted: #171e44;
 
   /* Background Brand */
-  --cal-bg-brand: hsla(0, 0%, 98%, 1);
-  --cal-bg-brand-emphasis: hsla(0, 0%, 96%, 1);
-  --cal-bg-brand-muted: hsla(0, 0%, 96%, 1);
+  --cal-bg-brand: #1E39D6;
+  --cal-bg-brand-emphasis: #121CA4;
+  --cal-bg-brand-muted: #171e44;
 
   /* Background Semantic */
-  --cal-bg-semantic-info-subtle: hsla(236, 80%, 8%, 1);
-  --cal-bg-semantic-info-emphasis: hsla(229, 90%, 74%, 1);
-  --cal-bg-semantic-success-subtle: hsla(148, 88%, 16%, 1);
-  --cal-bg-semantic-success-emphasis: hsla(158, 74%, 38%, 1);
-  --cal-bg-semantic-attention-subtle: hsla(21, 86%, 8%, 1);
-  --cal-bg-semantic-attention-emphasis: hsla(27, 96%, 61%, 1);
-  --cal-bg-semantic-error-subtle: hsla(0, 70%, 8%, 1);
-  --cal-bg-semantic-error-emphasis: hsla(0, 91%, 71%, 1);
+  --cal-bg-semantic-info-subtle: #171e44;
+  --cal-bg-semantic-info-emphasis: #a3b2f8;
+  --cal-bg-semantic-success-subtle: #12271e;
+  --cal-bg-semantic-success-emphasis: #48b98a;
+  --cal-bg-semantic-attention-subtle: #2a2317;
+  --cal-bg-semantic-attention-emphasis: #dfa94d;
+  --cal-bg-semantic-error-subtle: #2a1715;
+  --cal-bg-semantic-error-emphasis: #e8776b;
 
   /* Background Visualization */
-  --cal-bg-visualization-1-subtle: hsla(336, 74%, 35%, 1);
-  --cal-bg-visualization-1-emphasis: hsla(330, 81%, 60%, 1);
-  --cal-bg-visualization-2-subtle: hsla(252, 83%, 23%, 1);
-  --cal-bg-visualization-2-emphasis: hsla(256, 85%, 57%, 1);
-  --cal-bg-visualization-3-subtle: hsla(236, 74%, 35%, 1);
-  --cal-bg-visualization-3-emphasis: hsla(235, 100%, 63%, 1);
-  --cal-bg-visualization-4-subtle: hsla(150, 84%, 22%, 1);
-  --cal-bg-visualization-4-emphasis: hsla(158, 74%, 38%, 1);
-  --cal-bg-visualization-5-subtle: hsla(28, 73%, 26%, 1);
-  --cal-bg-visualization-5-emphasis: hsla(45, 93%, 47%, 1);
-  --cal-bg-visualization-6-subtle: hsla(15, 75%, 23%, 1);
-  --cal-bg-visualization-6-emphasis: hsla(25, 95%, 53%, 1);
-  --cal-bg-visualization-7-subtle: hsla(0, 70%, 35%, 1);
-  --cal-bg-visualization-7-emphasis: hsla(0, 84%, 60%, 1);
+  --cal-bg-visualization-1-subtle: #171e44;
+  --cal-bg-visualization-1-emphasis: #1E39D6;
+  --cal-bg-visualization-2-subtle: #2a2317;
+  --cal-bg-visualization-2-emphasis: #e2be79;
+  --cal-bg-visualization-3-subtle: #171e44;
+  --cal-bg-visualization-3-emphasis: #a3b2f8;
+  --cal-bg-visualization-4-subtle: #171e44;
+  --cal-bg-visualization-4-emphasis: #3d4c96;
+  --cal-bg-visualization-5-subtle: #2a2317;
+  --cal-bg-visualization-5-emphasis: #dfa94d;
+  --cal-bg-visualization-6-subtle: #252b3a;
+  --cal-bg-visualization-6-emphasis: #8a93a5;
+  --cal-bg-visualization-7-subtle: #2a1715;
+  --cal-bg-visualization-7-emphasis: #e8776b;
 
   /* Legacy Background Components */
-  --cal-bg-info: hsla(228, 56%, 33%, 1);
-  --cal-bg-success: hsla(133, 34%, 24%, 1);
-  --cal-bg-attention: hsla(16, 62%, 28%, 1);
-  --cal-bg-error: hsla(2, 55%, 30%, 1);
-  --cal-bg-dark-error: hsla(2, 55%, 30%, 1);
-  --cal-bg-launch-dark: hsla(242, 53%, 10%, 1);
+  --cal-bg-info: #171e44;
+  --cal-bg-success: #12271e;
+  --cal-bg-attention: #2a2317;
+  --cal-bg-error: #2a1715;
+  --cal-bg-dark-error: #2a1715;
+  --cal-bg-launch-dark: #0c101a;
 
   /* Border Standard */
-  --cal-border: hsla(0, 0%, 30%, 1);
-  --cal-border-muted: hsla(0, 0%, 9%, 1);
-  --cal-border-subtle: hsla(0, 0%, 15%, 1);
-  --cal-border-emphasis: hsla(0, 0%, 45%, 1);
-  --cal-border-semantic-error: hsla(0, 63%, 24%, 1);
-  --cal-border-semantic-attention-subtle: hsla(15, 75%, 23%, 1);
-  --cal-border-semantic-error-subtle: hsla(0, 63%, 24%, 1);
-  --cal-border-error: hsla(0, 63%, 24%, 1);
+  --cal-border: #2e3546;
+  --cal-border-muted: #1b2130;
+  --cal-border-subtle: #252b3a;
+  --cal-border-emphasis: #697488;
+  --cal-border-semantic-error: #e8776b;
+  --cal-border-semantic-attention-subtle: #dfa94d;
+  --cal-border-semantic-error-subtle: #e8776b;
+  --cal-border-error: #e8776b;
   --cal-border-booker: var(--cal-border-subtle);
 
   /* Content/Text Standard */
-  --cal-text-emphasis: hsla(0, 0%, 98%, 1);
-  --cal-text: hsla(0, 0%, 83%, 1);
-  --cal-text-subtle: hsla(0, 0%, 64%, 1);
-  --cal-text-muted: hsla(0, 0%, 64%, 1);
-  --cal-text-inverted: hsla(0, 0%, 0%, 1);
+  --cal-text-emphasis: #f7f8fb;
+  --cal-text: #b4bccb;
+  --cal-text-subtle: #8a93a5;
+  --cal-text-muted: #8a93a5;
+  --cal-text-inverted: #0c101a;
 
   /* Content/Text Semantic */
-  --cal-text-semantic-info: hsla(229, 90%, 74%, 1);
-  --cal-text-semantic-success: hsla(161, 49%, 54%, 1);
-  --cal-text-semantic-attention: hsla(27, 96%, 61%, 1);
-  --cal-text-semantic-error: hsla(0, 91%, 71%, 1);
-  --cal-text-semantic-info-emphasis: hsla(217, 91%, 25%, 1);
-  --cal-text-semantic-success-emphasis: hsla(142, 71%, 25%, 1);
-  --cal-text-semantic-attention-emphasis: hsla(24, 95%, 25%, 1);
-  --cal-text-semantic-error-emphasis: hsla(0, 84%, 25%, 1);
+  --cal-text-semantic-info: #a3b2f8;
+  --cal-text-semantic-success: #48b98a;
+  --cal-text-semantic-attention: #dfa94d;
+  --cal-text-semantic-error: #e8776b;
+  --cal-text-semantic-info-emphasis: #171e44;
+  --cal-text-semantic-success-emphasis: #12271e;
+  --cal-text-semantic-attention-emphasis: #2a2317;
+  --cal-text-semantic-error-emphasis: #2a1715;
 
   /* Legacy Content/Text Components */
-  --cal-text-info: hsla(218, 83%, 93%, 1);
-  --cal-text-success: hsla(134, 76%, 94%, 1);
-  --cal-text-attention: hsla(37, 86%, 92%, 1);
-  --cal-text-error: hsla(3, 66%, 93%, 1);
+  --cal-text-info: #a3b2f8;
+  --cal-text-success: #48b98a;
+  --cal-text-attention: #dfa94d;
+  --cal-text-error: #e8776b;
 
   /* Brand */
-  --cal-brand: hsla(0, 0%, 100%, 1);
-  --cal-brand-emphasis: hsla(218, 11%, 65%, 1);
-  --cal-brand-text: hsla(0, 0%, 0%, 1);
+  --cal-brand: #1E39D6;
+  --cal-brand-emphasis: #121CA4;
+  --cal-brand-text: #FFFFFF;
 
   /* Fill Colors */
   --fill-emphasis: var(--cal-text-emphasis);

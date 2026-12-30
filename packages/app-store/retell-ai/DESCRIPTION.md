@@ -1,6 +1,5 @@
 ---
 items:
-  - iframe: { src: https://www.youtube.com/embed/7nbP8KTq-6s }
   - 1.jpg
   - 2.jpg
   - 3.jpg
@@ -17,7 +16,7 @@ Build and test complex workflows in a matter of minutes, then deploy them via ph
 
 ## Preset Functions
 
-Ease of use functions like book a meeting at [Cal.diy](https://cal.com), Call transfer, voicemail detection, etc...
+Ease of use functions like book a meeting at Afintrix, Call transfer, voicemail detection, etc...
 
 ## Humanlike Voice Experience
 

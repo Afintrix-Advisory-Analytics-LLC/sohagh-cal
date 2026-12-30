@@ -5,7 +5,6 @@ import { z } from "zod";
 
 import { IdentityProvider } from "@calcom/prisma/enums";
 import { Button } from "@calcom/ui/components/button";
-import { XIcon } from "@coss/ui/icons";
 
 import AuthContainer from "@components/ui/AuthContainer";
 
@@ -58,17 +57,10 @@ const ServerPage = async ({ searchParams }: PageProps) => {
   const errorMsg = getErrorMessage(error, provider);
 
   return (
-    <AuthContainer>
-      <div>
-        <div className="bg-error mx-auto flex h-12 w-12 items-center justify-center rounded-full">
-          <XIcon className="h-6 w-6 text-red-600" />
-        </div>
-        <div className="mt-3 text-center sm:mt-5">
-          <h3 className="text-emphasis text-lg font-medium leading-6" id="modal-title">
-            {errorMsg}
-          </h3>
-        </div>
-      </div>
+    <AuthContainer heading="We could not sign you in.">
+      <p className="afx-a-msg afx-a-msg--error" role="alert">
+        {errorMsg}
+      </p>
       <div className="mt-5 sm:mt-6">
         <Link href="/auth/login">
           <Button className="flex w-full justify-center">{t("go_back_login")}</Button>

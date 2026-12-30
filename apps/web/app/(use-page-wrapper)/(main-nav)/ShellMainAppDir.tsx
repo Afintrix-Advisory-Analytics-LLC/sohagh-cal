@@ -1,3 +1,4 @@
+import { headingCase } from "@calcom/lib/headingCase";
 import { ShellMainAppDirBackButton } from "app/(use-page-wrapper)/(main-nav)/ShellMainAppDirBackButton";
 import classNames from "classnames";
 
@@ -33,7 +34,7 @@ export function ShellMainAppDir(props: LayoutProps) {
                       "font-cal text-emphasis max-w-28 sm:max-w-72 md:max-w-80 inline truncate text-lg font-semibold tracking-wide sm:text-xl md:block xl:max-w-full",
                       props.smallHeading ? "text-base" : "text-xl"
                     )}>
-                    {props.heading}
+                    {headingCase(props.heading)}
                   </h3>
                 )}
                 {props.subtitle && (

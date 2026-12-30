@@ -1,3 +1,4 @@
+import { afxDateFormat } from "@calcom/lib/afintrixDates";
 import { useIsPlatform } from "@calcom/atoms/hooks/useIsPlatform";
 import dayjs from "@calcom/dayjs";
 import { SelectSkeletonLoader } from "@calcom/features/availability/components/SkeletonLoader";
@@ -175,7 +176,7 @@ const SingleValue = ({ ...props }: SingleValueProps<AvailabilityOption>) => {
 };
 
 const format = (date: Date, hour12: boolean) =>
-  Intl.DateTimeFormat(undefined, {
+  afxDateFormat(undefined, {
     hour: "numeric",
     minute: "numeric",
     hourCycle: hour12 ? "h12" : "h24",
@@ -260,7 +261,7 @@ const EventTypeScheduleDetails = memo(
           <div className="flex flex-col gap-2">
             <span className="flex items-center justify-center text-center text-default text-sm sm:justify-start">
               <GlobeIcon className="h-3.5 w-3.5 ltr:mr-2 rtl:ml-2" />
-              {scheduleQueryData?.timeZone || <SkeletonText className="block h-5 w-32" />}
+              {scheduleQueryData?.timeZone?.replace(/_/g, " ") || <SkeletonText className="block h-5 w-32" />}
             </span>
           </div>
           {!!scheduleQueryData?.id &&
@@ -392,7 +393,7 @@ const EventTypeRestrictionScheduleDetails = memo(
               <GlobeIcon
                 className={classNames("h-3.5 w-3.5 ltr:mr-2 rtl:ml-2", useBookerTimezone && "text-muted")}
               />
-              {scheduleQueryData?.timeZone || <SkeletonText className="block h-5 w-32" />}
+              {scheduleQueryData?.timeZone?.replace(/_/g, " ") || <SkeletonText className="block h-5 w-32" />}
             </span>
             <div className="ltr:mr-2 rtl:ml-2">
               <CheckboxField

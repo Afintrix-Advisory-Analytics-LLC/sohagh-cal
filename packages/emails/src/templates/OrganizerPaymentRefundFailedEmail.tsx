@@ -38,12 +38,12 @@ function RefundInformation(props: React.ComponentProps<typeof OrganizerPaymentRe
           <td align="center" style={{ fontSize: "0px", padding: "10px 25px", wordBreak: "break-word" }}>
             <div
               style={{
-                fontFamily: "Roboto, Helvetica, sans-serif",
+                fontFamily: "Poppins, Arial, Helvetica, sans-serif",
                 fontSize: "16px",
                 fontWeight: 400,
                 lineHeight: "24px",
                 textAlign: "center",
-                color: "#494949",
+                color: "#555A6E",
               }}>
               {t("error_message", { errorMessage: paymentInfo.reason }).toString()}
             </div>
@@ -55,12 +55,12 @@ function RefundInformation(props: React.ComponentProps<typeof OrganizerPaymentRe
           <td align="center" style={{ fontSize: "0px", padding: "10px 25px", wordBreak: "break-word" }}>
             <div
               style={{
-                fontFamily: "Roboto, Helvetica, sans-serif",
+                fontFamily: "Poppins, Arial, Helvetica, sans-serif",
                 fontSize: "16px",
                 fontWeight: 400,
                 lineHeight: "24px",
                 textAlign: "center",
-                color: "#494949",
+                color: "#555A6E",
               }}>
               Payment {paymentInfo.id}
             </div>

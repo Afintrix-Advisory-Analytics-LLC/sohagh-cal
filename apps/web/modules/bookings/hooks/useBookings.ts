@@ -202,7 +202,7 @@ export const useBookings = ({ event, hashedLink, bookingForm, metadata, isBookin
           organizer: {
             name: users?.[0]?.name || "Nameless",
             email: booking?.userPrimaryEmail || booking.user?.email || "Email-less",
-            timeZone: booking.user?.timeZone || "Europe/London",
+            timeZone: booking.user?.timeZone || "America/New_York",
           },
           confirmed: !(booking.status === BookingStatus.PENDING && event.data?.requiresConfirmation),
         });
@@ -222,7 +222,7 @@ export const useBookings = ({ event, hashedLink, bookingForm, metadata, isBookin
           organizer: {
             name: users?.[0]?.name || "Nameless",
             email: booking?.userPrimaryEmail || booking.user?.email || "Email-less",
-            timeZone: booking.user?.timeZone || "Europe/London",
+            timeZone: booking.user?.timeZone || "America/New_York",
           },
           confirmed: !(booking.status === BookingStatus.PENDING && event.data?.requiresConfirmation),
         });

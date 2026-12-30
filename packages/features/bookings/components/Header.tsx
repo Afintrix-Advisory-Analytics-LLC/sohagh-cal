@@ -103,12 +103,7 @@ export function Header({
   const FormattedSelectedDateRange = () => {
     return (
       <h3 className="min-w-[150px] text-base font-semibold leading-4">
-        {formatMonthLabel(selectedDate.toDate())} {selectedDate.format("D")}
-        {!isSameYear() && <span className="text-subtle">, {selectedDate.format("YYYY")} </span>}-{" "}
-        {!isSameMonth() && formatMonthLabel(endDate.toDate())} {endDate.format("D")},{" "}
-        <span className="text-subtle">
-          {isSameYear() ? selectedDate.format("YYYY") : endDate.format("YYYY")}
-        </span>
+        {selectedDate.format("MM/DD/YY")} - {endDate.format("MM/DD/YY")}
       </h3>
     );
   };
@@ -196,7 +191,7 @@ const LayoutToggle = ({
         label: (
           <>
             <CalendarIcon className="h-4 w-4" />
-            <span className="sr-only">${t("switch_monthly")}</span>
+            <span className="sr-only">{t("switch_monthly")}</span>
           </>
         ),
         tooltip: t("switch_monthly"),
@@ -206,7 +201,7 @@ const LayoutToggle = ({
         label: (
           <>
             <Grid3x3Icon className="h-4 w-4" />
-            <span className="sr-only">${t("switch_weekly")}</span>
+            <span className="sr-only">{t("switch_weekly")}</span>
           </>
         ),
         tooltip: t("switch_weekly"),
@@ -216,7 +211,7 @@ const LayoutToggle = ({
         label: (
           <>
             <Columns3Icon className="h-4 w-4" />
-            <span className="sr-only">${t("switch_columnview")}</span>
+            <span className="sr-only">{t("switch_columnview")}</span>
           </>
         ),
         tooltip: t("switch_columnview"),

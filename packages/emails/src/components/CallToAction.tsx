@@ -1,4 +1,4 @@
-import { CallToActionIcon } from "./CallToActionIcon";
+const FONT = "Montserrat, Arial, Helvetica, sans-serif";
 
 export const CallToAction = (props: {
   label: string;
@@ -7,80 +7,47 @@ export const CallToAction = (props: {
   startIconName?: string;
   endIconName?: string;
 }) => {
-  const { label, href, secondary, startIconName, endIconName } = props;
-
-  const calculatePadding = () => {
-    const paddingTop = "0.625rem";
-    const paddingBottom = "0.625rem";
-    let paddingLeft = "1rem";
-    let paddingRight = "1rem";
-
-    if (startIconName) {
-      paddingLeft = "0.875rem";
-    } else if (endIconName) {
-      paddingRight = "0.875rem";
-    }
-
-    return `${paddingTop} ${paddingRight} ${paddingBottom} ${paddingLeft}`;
+  const { label, href, secondary } = props;
+  const style: React.CSSProperties = {
+    display: "inline-block",
+    padding: "14px 28px",
+    fontFamily: FONT,
+    fontSize: "15px",
+    lineHeight: "18px",
+    fontWeight: 700,
+    color: secondary ? "#121CA4" : "#FFFFFF",
+    textDecoration: "none",
   };
-
-  const El = href ? "a" : "button";
-  const restProps = href ? { href, target: "_blank" } : { type: "submit" };
-
   return (
-    <p
-      style={{
-        display: "inline-block",
-        background: secondary ? "#FFFFFF" : "#292929",
-        border: secondary ? "1px solid #d1d5db" : "",
-        color: "#ffffff",
-        fontFamily: "Roboto, Helvetica, sans-serif",
-        fontSize: "0.875rem",
-        fontWeight: 500,
-        lineHeight: "1rem",
-        margin: 0,
-        textDecoration: "none",
-        textTransform: "none",
-        padding: calculatePadding(),
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
-        msoPaddingAlt: "0px",
-        borderRadius: "6px",
-        boxSizing: "border-box",
-        height: "2.25rem",
-      }}>
-      {/* @ts-expect-error shared props between href and button */}
-      <El
-        style={{
-          color: secondary ? "#292929" : "#FFFFFF",
-          textDecoration: "none",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          margin: "auto",
-          appearance: "none",
-          background: "transparent",
-          border: "none",
-          padding: 0,
-          fontSize: "inherit",
-          fontWeight: 500,
-          lineHeight: "1rem",
-          cursor: "pointer",
-        }}
-        {...restProps}
-        rel="noreferrer">
-        {startIconName && (
-          <CallToActionIcon
+    <table
+      role="presentation"
+      cellPadding="0"
+      cellSpacing="0"
+      border={0}
+      style={{ display: "inline-table", margin: "12px 12px 12px 0" }}>
+      <tbody>
+        <tr>
+          <td
+            {...{ bgcolor: secondary ? "#FFFFFF" : "#1E39D6" }}
             style={{
-              marginRight: "0.5rem",
-              marginLeft: 0,
-            }}
-            iconName={startIconName}
-          />
-        )}
-        {label}
-        {endIconName && <CallToActionIcon iconName={endIconName} />}
-      </El>
-    </p>
+              backgroundColor: secondary ? "#FFFFFF" : "#1E39D6",
+              border: secondary ? "1px solid #C8D1F5" : "1px solid #1E39D6",
+              borderRadius: "4px",
+            }}>
+            {href ? (
+              <a href={href} target="_blank" rel="noreferrer" data-keep="1" style={style}>
+                {label}
+              </a>
+            ) : (
+              <button
+                type="submit"
+                style={{ ...style, background: "transparent", border: "none", cursor: "pointer" }}>
+                {label}
+              </button>
+            )}
+          </td>
+        </tr>
+      </tbody>
+    </table>
   );
 };

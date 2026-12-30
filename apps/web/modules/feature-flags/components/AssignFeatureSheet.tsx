@@ -156,7 +156,7 @@ export function AssignFeatureSheet({ flag, open, onOpenChange }: AssignFeatureSh
                                 className="h-full w-full object-cover"
                               />
                             ) : (
-                              <div className="bg-emphasis text-default flex h-full w-full items-center justify-center text-[8px] font-semibold">
+                              <div className="bg-emphasis text-default flex h-full w-full items-center justify-center text-[11px] font-semibold">
                                 {team.parent.name?.charAt(0).toUpperCase()}
                               </div>
                             )}

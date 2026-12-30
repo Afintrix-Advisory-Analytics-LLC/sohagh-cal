@@ -4,6 +4,8 @@ import "@calcom/embed-core/src/embed-iframe";
 
 import AppProviders from "@lib/app-providers-app-dir";
 
+import { AfintrixPage } from "@components/ui/AfintrixFoot";
+
 export type PageWrapperProps = Readonly<{
   children: React.ReactNode;
   requiresLicense: boolean;
@@ -26,11 +28,7 @@ function PageWrapper(props: PageWrapperProps) {
     <>
       <AppProviders {...providerProps}>
         <>
-          {props.requiresLicense ? (
-            <>{props.children}</>
-          ) : (
-            <>{props.children}</>
-          )}
+          <AfintrixPage>{props.children}</AfintrixPage>
         </>
       </AppProviders>
     </>

@@ -16,7 +16,7 @@ export default class MonthlyDigestEmail extends BaseEmail {
     return {
       from: `${EMAIL_FROM_NAME} <${this.getMailerOptions().from}>`,
       to: this.eventData.admin.email,
-      subject: `${APP_NAME}: Your monthly digest`,
+      subject: "Your Monthly Digest",
       html: await renderEmail("MonthlyDigestEmail", this.eventData),
       text: "",
     };

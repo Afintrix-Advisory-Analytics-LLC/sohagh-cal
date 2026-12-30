@@ -1,4 +1,3 @@
-import { ROADMAP } from "@calcom/lib/constants";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import useMeQuery from "@calcom/trpc/react/hooks/useMeQuery";
 import classNames from "@calcom/ui/classNames";
@@ -8,9 +7,6 @@ import {
   MenuItem,
   MenuPopup,
   MenuSeparator,
-  MenuSub,
-  MenuSubPopup,
-  MenuSubTrigger,
   MenuTrigger,
 } from "@coss/ui/components/menu";
 import {
@@ -18,15 +14,13 @@ import {
   ChevronUpIcon,
   CircleHelpIcon,
   LogOutIcon,
-  MapIcon,
   MoonIcon,
   SettingsIcon,
   UserIcon,
 } from "@coss/ui/icons";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
-import type { MouseEvent } from "react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 declare global {
   interface Window {
@@ -52,54 +46,7 @@ export function UserDropdown({ small }: UserDropdownProps) {
   const { t } = useLocale();
   const { data: user, isPending } = useMeQuery();
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const sendSessionData = () => {
-      const Beacon = window.Beacon;
-      if (Beacon) {
-        Beacon("session-data", {
-          username: user?.username || "Unknown",
-          screenResolution: `${screen.width}x${screen.height}`,
-        });
-        return true;
-      }
-      return false;
-    };
-
-    // Try immediately, then poll if Beacon isn't loaded yet
-    if (!sendSessionData()) {
-      const intervalId = setInterval(() => {
-        if (sendSessionData()) {
-          clearInterval(intervalId);
-        }
-      }, 1000);
-
-      return () => clearInterval(intervalId);
-    }
-  }, [user?.username]);
-
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openSupportAfterClose, setOpenSupportAfterClose] = useState(false);
-
-  const handleHelpClick = (e?: MouseEvent) => {
-    e?.preventDefault();
-    e?.stopPropagation();
-
-    setOpenSupportAfterClose(true);
-    setMenuOpen(false);
-  };
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!menuOpen && openSupportAfterClose) {
-      setTimeout(() => {
-        window.Support?.open();
-      }, 0);
-      setOpenSupportAfterClose(false);
-    }
-  }, [menuOpen, openSupportAfterClose]);
-
   // Prevent rendering dropdown if user isn't available.
   // We don't want to show nameless user.
   if (!user && !isPending) {
@@ -176,12 +123,7 @@ export function UserDropdown({ small }: UserDropdownProps) {
             </MenuItem>
             <MenuSeparator />
           </>
-
-          <MenuItem render={<a href={ROADMAP} target="_blank" rel="noreferrer" />}>
-            <MapIcon />
-            {t("visit_roadmap")}
-          </MenuItem>
-          <MenuItem onClick={handleHelpClick}>
+          <MenuItem render={<a href="mailto:support@afintrix.com" />}>
             <CircleHelpIcon />
             {t("help")}
           </MenuItem>

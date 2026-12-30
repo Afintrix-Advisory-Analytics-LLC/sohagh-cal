@@ -11,7 +11,7 @@ import { PersonalSettingsView } from "~/onboarding/personal/settings/personal-se
 
 export const generateMetadata = async () => {
   return await _generateMetadata(
-    (t) => `${APP_NAME} - ${t("personal_profile")}`,
+    (t) => `${t("personal_profile")} - ${APP_NAME}`,
     () => "",
     true,
     undefined,

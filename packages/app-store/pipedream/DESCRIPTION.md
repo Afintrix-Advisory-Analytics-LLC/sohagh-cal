@@ -13,12 +13,3 @@ Connect APIs, remarkably fast. Stop writing boilerplate code, struggling with au
 <br />
 <br />
 
-<iframe
-  class="aspect-video w-full"
-  width="560"
-  height="315"
-  src="https://www.youtube.com/embed/pRHsQyyfYl0"
-  title="YouTube video player"
-  frameborder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowfullscreen></iframe>

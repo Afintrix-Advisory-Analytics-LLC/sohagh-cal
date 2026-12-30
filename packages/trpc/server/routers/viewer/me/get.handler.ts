@@ -123,7 +123,7 @@ export const getHandler = async ({ ctx, input }: MeOptions) => {
     emailVerified: user.emailVerified,
     bufferTime: user.bufferTime,
     locale: user.locale,
-    timeFormat: user.timeFormat,
+    timeFormat: 12,
     timeZone: user.timeZone,
     avatar: getUserAvatarUrl(user),
     avatarUrl: user.avatarUrl,

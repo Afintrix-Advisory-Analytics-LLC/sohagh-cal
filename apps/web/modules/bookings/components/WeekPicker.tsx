@@ -26,14 +26,7 @@ export function WeekPicker({ currentWeekStart, userWeekStart, onDateChange }: We
 
   const weekStart = currentWeekStart;
   const weekEnd = currentWeekStart.add(6, "day");
-  const startMonth = weekStart.format("MMM");
-  const endMonth = weekEnd.format("MMM");
-  const year = weekEnd.format("YYYY");
-
-  const weekRange =
-    startMonth === endMonth
-      ? `${startMonth} ${weekStart.format("D")} - ${weekEnd.format("D")}, ${year}`
-      : `${weekStart.format("MMM D")} - ${weekEnd.format("MMM D")}, ${year}`;
+  const weekRange = `${weekStart.format("MM/DD/YY")} - ${weekEnd.format("MM/DD/YY")}`;
 
   return <DatePicker date={selectedDate} onDatesChange={handleDateChange} minDate={null} label={weekRange} />;
 }

@@ -281,7 +281,7 @@ export default class EventManager {
    *
    * @param event
    * @param options.skipCalendarEvent - When true, skips calendar event creation but still creates video meetings.
-   *   This is useful for platform customers who manage their own calendar events but still want Cal.diy to create
+   *   This is useful for platform customers who manage their own calendar events but still want Afintrix to create
    *   video meetings for third-party video apps like Daily.co.
    */
   public async create(
@@ -314,7 +314,7 @@ export default class EventManager {
     const [mainHostDestinationCalendar] =
       (evt.destinationCalendar as [undefined | NonNullable<typeof evt.destinationCalendar>[number]]) ?? [];
 
-    // Fallback to Cal Video if Google Meet is selected w/o a Google Calendar connection
+    // Fallback to Afintrix Video if Google Meet is selected w/o a Google Calendar connection
     if (evt.location === MeetLocationType && mainHostDestinationCalendar?.integration !== "google_calendar") {
       const [googleCalendarCredential] = this.calendarCredentials.filter(
         (cred) => cred.type === "google_calendar"
@@ -323,7 +323,7 @@ export default class EventManager {
       // TODO: We could extend this logic to Regular Credentials also. Having a Google Calendar credential would cause fallback to use that credential to create calendar and thus we could have Google Meet link
       if (!isDelegationCredential({ credentialId: googleCalendarCredential?.id })) {
         log.warn(
-          "Falling back to Cal Video integration for Regular Credential as Google Calendar is not set as destination calendar"
+          "Falling back to Afintrix Video integration for Regular Credential as Google Calendar is not set as destination calendar"
         );
         evt["location"] = "integrations:daily";
         evt["conferenceCredentialId"] = undefined;
@@ -1055,7 +1055,7 @@ export default class EventManager {
     }
 
     /**
-     * This might happen if someone tries to use a location with a missing credential, so we fallback to Cal Video.
+     * This might happen if someone tries to use a location with a missing credential, so we fallback to Afintrix Video.
      * @todo remove location from event types that has missing credentials
      * */
     if (!videoCredential) {

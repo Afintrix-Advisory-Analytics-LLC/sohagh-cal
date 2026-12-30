@@ -7,5 +7,5 @@ Vital App is an app that can help you combine your health peripherals with your 
 
 #### Supported Actions:
 
-Sleep reschedule automation: Had a hard night? 🌕
+Sleep reschedule automation: Had a hard night? 
 Automatically reschedule your whole day schedule based on your sleep parameters. (Setup your desired configuration on installed apps page.)

@@ -3,6 +3,9 @@
 @import "../../../packages/config/theme/tokens.css";
 @import "../../../packages/coss-ui/src/styles/globals.css";
 @import "./raqb.css";
+@import "./afintrix/tokens.css";
+@import "./afintrix/theme.css";
+@import "./afintrix/auth.css";
 
 ::-moz-selection {
   color: var(--cal-brand-text);

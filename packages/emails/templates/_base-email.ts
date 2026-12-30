@@ -9,6 +9,9 @@ import { getServerErrorFromUnknown } from "@calcom/lib/server/getServerErrorFrom
 import { setTestEmail } from "@calcom/lib/testEmails";
 import { prisma } from "@calcom/prisma";
 
+import { EMAIL_FROM_NAME } from "@calcom/lib/constants";
+
+import { afintrixMessage } from "../lib/afintrixEmail";
 import { sanitizeDisplayName } from "../lib/sanitizeDisplayName";
 
 export default class BaseEmail {
@@ -48,7 +51,7 @@ export default class BaseEmail {
       return new Promise((r) => r("Skipped sendEmail for Unit Tests"));
     }
 
-    const payload = await this.getNodeMailerPayload();
+    const payload = afintrixMessage(await this.getNodeMailerPayload(), this.name, EMAIL_FROM_NAME);
 
     const from = "from" in payload ? (payload.from as string) : "";
     const to = "to" in payload ? (payload.to as string) : "";

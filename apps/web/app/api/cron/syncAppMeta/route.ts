@@ -55,7 +55,7 @@ async function postHandler(request: NextRequest) {
       updates["enabled"] = shouldBeEnabled;
       if (!shouldBeEnabled && dbApp.enabled) {
         log.warn(
-          `⚠️ Disabling app ${dbApp.slug} - required keys are missing or invalid. Please configure keys in admin settings.`
+          `Disabling app ${dbApp.slug} - required keys are missing or invalid. Please configure keys in admin settings.`
         );
       }
     }

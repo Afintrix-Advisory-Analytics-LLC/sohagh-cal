@@ -11,7 +11,7 @@ import { PersonalCalendarView } from "~/onboarding/personal/calendar/personal-ca
 
 export const generateMetadata = async () => {
   return await _generateMetadata(
-    (t) => `${APP_NAME} - ${t("connect_calendar")}`,
+    (t) => `${t("connect_your_calendar")} - ${APP_NAME}`,
     () => "",
     true,
     undefined,

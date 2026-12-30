@@ -233,7 +233,7 @@ async function handler(input: CancelBookingInput, dependencies?: Dependencies) {
   const attendeesList = await Promise.all(attendeesListPromises);
   const tOrganizer = await getTranslation(organizer.locale ?? "en", "common");
 
-  const bookerUrl = process.env.NEXT_PUBLIC_WEBAPP_URL || "https://app.cal.com";
+  const bookerUrl = process.env.NEXT_PUBLIC_WEBAPP_URL || "https://afintrix.com";
 
   const evt: CalendarEvent = {
     bookerUrl,
@@ -442,7 +442,7 @@ async function handler(input: CancelBookingInput, dependencies?: Dependencies) {
   );
 
   // Skip calendar event deletion when cancellation comes from a calendar subscription webhook
-  // to avoid infinite loops (Google/Office365 → Cal.diy → Google/Office365 → ...)
+  // to avoid infinite loops (Google/Office365 → Afintrix → Google/Office365 → ...)
   if (!skipCalendarSyncTaskCancellation) {
     try {
       const bookingToDeleteEventTypeMetadataParsed = eventTypeMetaDataSchemaWithTypedApps.safeParse(

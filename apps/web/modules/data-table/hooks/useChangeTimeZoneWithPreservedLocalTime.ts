@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { CURRENT_TIMEZONE } from "@calcom/lib/timezoneConstants";
+import { BROWSER_TIMEZONE } from "@calcom/lib/timezoneConstants";
 
 import { preserveLocalTime } from "@calcom/features/data-table/lib/preserveLocalTime";
 import { useDataTable } from "./useDataTable";
@@ -12,9 +12,9 @@ import { useDataTable } from "./useDataTable";
 export function useChangeTimeZoneWithPreservedLocalTime(isoString: string) {
   const { timeZone: profileTimeZone } = useDataTable();
   return useMemo(() => {
-    if (!profileTimeZone || CURRENT_TIMEZONE === profileTimeZone) {
+    if (!profileTimeZone || BROWSER_TIMEZONE === profileTimeZone) {
       return isoString;
     }
-    return preserveLocalTime(isoString, CURRENT_TIMEZONE, profileTimeZone);
+    return preserveLocalTime(isoString, BROWSER_TIMEZONE, profileTimeZone);
   }, [isoString, profileTimeZone]);
 }

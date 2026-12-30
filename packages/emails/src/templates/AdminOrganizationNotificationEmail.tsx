@@ -22,14 +22,14 @@ const dnsTable = (type: string, name: string, value: string, t: TFunction) => (
       marginTop: "10px",
       borderRadius: "6px",
       borderCollapse: "separate",
-      border: "solid black 1px",
+      border: "solid #C8D1F5 1px",
     }}
     width="100%">
     <tbody>
       <thead>
         <tr
           style={{
-            backgroundColor: "black",
+            backgroundColor: "#121CA4",
             color: "white",
             fontSize: "14px",
             lineHeight: "24px",
@@ -49,10 +49,10 @@ const dnsTable = (type: string, name: string, value: string, t: TFunction) => (
         </tr>
       </thead>
       <tr style={{ lineHeight: "24px" }}>
-        <td align="center" style={{ borderBottomLeftRadius: "5px", borderRight: "1px solid black" }}>
+        <td align="center" style={{ borderBottomLeftRadius: "5px", borderRight: "1px solid #C8D1F5" }}>
           {type}
         </td>
-        <td align="center" style={{ borderRight: "1px solid black" }}>
+        <td align="center" style={{ borderRight: "1px solid #C8D1F5" }}>
           {name}
         </td>
         <td align="center" style={{ borderBottomRightRadius: "5px" }}>

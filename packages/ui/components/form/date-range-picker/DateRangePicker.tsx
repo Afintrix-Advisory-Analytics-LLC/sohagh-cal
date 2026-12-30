@@ -111,10 +111,10 @@ export function DatePickerWithRange({
             {dates?.startDate ? (
               dates?.endDate ? (
                 <>
-                  {format(dates.startDate, "LLL dd, y")} - {format(dates.endDate, "LLL dd, y")}
+                  {format(dates.startDate, "MM/dd/yy")} - {format(dates.endDate, "MM/dd/yy")}
                 </>
               ) : (
-                <>{format(dates.startDate, "LLL dd, y")} - End</>
+                <>{format(dates.startDate, "MM/dd/yy")} - End</>
               )
             ) : (
               <span>Pick a date</span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
 import type { Options } from "@glidejs/glide";
 import Glide from "@glidejs/glide";
 import "@glidejs/glide/dist/css/glide.core.min.css";
@@ -56,7 +57,7 @@ export const Slider = <T extends string | unknown>({
           {isLocaleReady ? (
             title && (
               <div>
-                <h2 className="text-emphasis mt-0 text-base font-semibold leading-none">{title}</h2>
+                <h2 className="text-emphasis mt-0 text-base font-semibold leading-none">{headingCase(title)}</h2>
               </div>
             )
           ) : (

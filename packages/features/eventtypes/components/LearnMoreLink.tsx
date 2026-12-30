@@ -11,7 +11,7 @@ type LearnMoreLinkProps = {
 };
 
 export const LearnMoreLink = ({ t, i18nKey, href }: LearnMoreLinkProps) => {
-  if (!IS_CALCOM) {
+  if (!IS_CALCOM || !href) {
     const text = t(i18nKey)
       .replace(/<0>[\s\S]*?<\/0>/g, "")
       .trim();

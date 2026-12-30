@@ -147,13 +147,6 @@ const KBAR_ACTION_CONFIGS: ActionConfig[] = [
     href: "/settings/my-account/appearance",
   },
   {
-    id: "teams",
-    name: "teams",
-    shortcut: ["t", "s"],
-    keywords: "add manage modify team",
-    href: "/settings/teams",
-  },
-  {
     id: "password",
     name: "change_password",
     section: "security",
@@ -170,22 +163,6 @@ const KBAR_ACTION_CONFIGS: ActionConfig[] = [
     href: "/settings/security/two-factor-auth",
   },
   {
-    id: "impersonation",
-    name: "user_impersonation_heading",
-    section: "security",
-    shortcut: ["u", "i"],
-    keywords: "user impersonation",
-    href: "/settings/security/impersonation",
-  },
-  {
-    id: "license",
-    name: "choose_a_license",
-    section: "admin",
-    shortcut: ["u", "l"],
-    keywords: "license",
-    href: "/auth/setup?step=1",
-  },
-  {
     id: "webhooks",
     name: "Webhooks",
     section: "developer",
@@ -200,14 +177,6 @@ const KBAR_ACTION_CONFIGS: ActionConfig[] = [
     shortcut: ["a", "p", "i"],
     keywords: "api keys",
     href: "/settings/developer/api-keys",
-  },
-  {
-    id: "billing",
-    name: "manage_billing",
-    section: "billing",
-    shortcut: ["m", "b"],
-    keywords: "billing view manage",
-    href: "/settings/billing",
   },
 ];
 
@@ -289,7 +258,7 @@ function useUpcomingBookingsAction(): void {
     if (!data?.bookings) return [];
 
     return data.bookings.map((booking) => {
-      const startTime = dayjs(booking.startTime);
+      const startTime = dayjs(booking.startTime).tz("America/New_York");
       const formattedDate = startTime.format("MMM D");
       const formattedTime = startTime.format("h:mm A");
       const attendeeNames = (booking.attendees ?? []).map((a) => a.name).join(" ");
@@ -425,7 +394,7 @@ function renderResultItem(item: string | Action, active: boolean, t: (key: strin
 
 function NoResultsFound({ searchQuery }: { searchQuery: string }): JSX.Element {
   const { t } = useLocale();
-  const helpUrl = `https://cal.com/help/welcome?search=${encodeURIComponent(searchQuery)}`;
+  const helpUrl = `mailto:support@afintrix.com?subject=${encodeURIComponent(searchQuery)}`;
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {

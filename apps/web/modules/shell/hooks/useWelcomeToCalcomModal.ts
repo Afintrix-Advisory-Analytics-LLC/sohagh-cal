@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 
 import { sessionStorage } from "@calcom/lib/webstorage";
 
-const STORAGE_KEY = "showWelcomeToCalcomModal";
+const STORAGE_KEY = "showWelcomeModal";
 const ORG_MODAL_STORAGE_KEY = "showNewOrgModal";
 
 export function useWelcomeToCalcomModal() {
   const [welcomeToCalcomModal, setWelcomeToCalcomModal] = useQueryState(
-    "welcomeToCalcomModal",
+    "welcome",
     parseAsBoolean.withDefault(false)
   );
 

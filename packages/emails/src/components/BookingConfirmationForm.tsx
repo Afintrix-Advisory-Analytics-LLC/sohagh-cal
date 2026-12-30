@@ -8,7 +8,7 @@ export const BookingConfirmationForm = (props: { action: string; children: React
           background: "#FFFFFF",
           border: "",
           color: "#ffffff",
-          fontFamily: "Roboto, Helvetica, sans-serif",
+          fontFamily: "Poppins, Arial, Helvetica, sans-serif",
           fontSize: "0.875rem",
           fontWeight: 500,
           lineHeight: "1rem",
@@ -26,8 +26,8 @@ export const BookingConfirmationForm = (props: { action: string; children: React
         }}>
         <label
           style={{
-            color: "#3e3e3e",
-            fontFamily: "Roboto, Helvetica, sans-serif",
+            color: "#1E39D6",
+            fontFamily: "Poppins, Arial, Helvetica, sans-serif",
             fontSize: "0.875rem",
             fontWeight: 500,
             lineHeight: "1rem",

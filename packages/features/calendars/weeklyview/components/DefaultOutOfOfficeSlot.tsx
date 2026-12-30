@@ -1,3 +1,4 @@
+import { Icon } from "@calcom/ui/components/icon";
 import type { OutOfOfficeRenderProps } from "@calcom/features/calendars/weeklyview/types/state";
 import ServerTrans from "@calcom/lib/components/ServerTrans";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
@@ -8,7 +9,6 @@ export function DefaultOutOfOfficeSlot(props: OutOfOfficeRenderProps) {
   const {
     fromUser,
     toUser,
-    emoji = "\u{1F3DD}\uFE0F",
     reason,
     borderDashed = true,
     className,
@@ -28,7 +28,7 @@ export function DefaultOutOfOfficeSlot(props: OutOfOfficeRenderProps) {
           borderDashed && "border-dashed"
         )}>
         <div className="bg-emphasis flex h-14 w-14 flex-col items-center justify-center rounded-full">
-          <span className="m-auto text-center text-lg">{emoji}</span>
+          <Icon name="calendar-x-2" className="text-subtle h-6 w-6" />
         </div>
         <div className="stack-y-2 max-h-[300px] w-full overflow-y-auto text-center">
           {isHoliday ? (

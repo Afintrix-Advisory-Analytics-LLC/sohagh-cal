@@ -32,17 +32,12 @@ export const seoConfig: {
     siteName: APP_NAME,
   },
   defaultNextSeo: {
-    twitter: {
-      handle: "@calcom",
-      site: "@calcom",
-      cardType: "summary_large_image",
-    },
   },
 } as const;
 
 /**
  * This function builds a canonical URL from a given host and path omitting the query params. Note: on homepage it omits the trailing slash
- * @param origin The protocol + host, e.g. `https://cal.com` or `https://cal.dev`
+ * @param origin The protocol + host, e.g. `https://afintrix.com` or `https://cal.dev`
  * @param path NextJS' useRouter().asPath
  * @returns
  */

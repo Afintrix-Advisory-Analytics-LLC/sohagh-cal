@@ -1,5 +1,6 @@
 "use client";
 
+import { AfintrixFoot } from "@components/ui/AfintrixFoot";
 import { useLayoutEffect } from "react";
 
 import "@calcom/embed-core/src/embed-iframe";
@@ -69,7 +70,7 @@ export const ErrorPage: React.FC<Props> = (props) => {
 
   return (
     <>
-      <div className="bg-subtle flex h-screen">
+      <div className="bg-subtle flex min-h-screen flex-col">
         <div className="rtl: bg-default m-auto rounded-md p-10 text-right ltr:text-left">
           <h1 className="font-cal text-emphasis text-6xl">{statusCode}</h1>
           <h2 className="text-emphasis mt-6 max-w-2xl text-2xl font-medium">
@@ -89,11 +90,12 @@ export const ErrorPage: React.FC<Props> = (props) => {
             </pre>
           </div>
 
-          <Button href="mailto:support@cal.com">Contact Support</Button>
+          <Button href="mailto:support@afintrix.com">Contact Support</Button>
           <Button color="secondary" className="ml-2" onClick={handleReset}>
             Try again
           </Button>
         </div>
+        <AfintrixFoot />
       </div>
       {displayDebug && (
         <div className="flex-wrap">

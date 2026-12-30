@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import Handlebars from "handlebars";
+import { afintrixMessage } from "@calcom/emails/lib/afintrixEmail";
 import type { SendVerificationRequestParams } from "next-auth/providers/email";
 import type { TransportOptions } from "nodemailer";
 import nodemailer from "nodemailer";
 import path from "node:path";
 
-import { APP_NAME, WEBAPP_URL } from "@calcom/lib/constants";
+import { APP_NAME, EMAIL_FROM_NAME, WEBAPP_URL } from "@calcom/lib/constants";
 import { serverConfig } from "@calcom/lib/serverConfig";
 
 const transporter = nodemailer.createTransport<TransportOptions>({
@@ -27,16 +28,22 @@ const sendVerificationRequest = async ({
   });
   const emailTemplate = Handlebars.compile(emailFile);
   // async transporter
-  transporter.sendMail({
+  transporter.sendMail(
+    afintrixMessage(
+      {
     from: `${process.env.EMAIL_FROM}` || APP_NAME,
     to: identifier,
-    subject: `Your sign-in link for ${APP_NAME}`,
+    subject: "Your Afintrix sign-in link",
     html: emailTemplate({
       base_url: WEBAPP_URL,
       signin_url: url,
       email: identifier,
     }),
-  });
+      },
+      "VERIFY_EMAIL",
+      EMAIL_FROM_NAME
+    )
+  );
 };
 
 export default sendVerificationRequest;

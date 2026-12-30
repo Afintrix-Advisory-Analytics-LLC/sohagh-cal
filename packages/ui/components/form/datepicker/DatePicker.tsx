@@ -44,7 +44,7 @@ const DatePicker = ({ minDate, disabled, date, onDatesChange, className, label }
             color="secondary"
             EndIcon="calendar"
             className={classNames("justify-between text-left font-normal", !date && "text-subtle")}>
-            {label ?? (date ? <>{format(date, "LLL dd, y")}</> : <span>Pick a date</span>)}
+            {label ?? (date ? <>{format(date, "MM/dd/yy")}</> : <span>Pick a date</span>)}
           </Button>
         </Popover.Trigger>
         <Popover.Portal>

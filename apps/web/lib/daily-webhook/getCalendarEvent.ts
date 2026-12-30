@@ -29,7 +29,7 @@ export const getCalendarEvent = async (booking: getBookingResponse) => {
     organizer: {
       email: booking?.userPrimaryEmail || booking.user?.email || "Email-less",
       name: booking.user?.name || "Nameless",
-      timeZone: booking.user?.timeZone || "Europe/London",
+      timeZone: booking.user?.timeZone || "America/New_York",
       language: { translate: t, locale: booking?.user?.locale ?? "en" },
     },
     attendees: attendeesList,

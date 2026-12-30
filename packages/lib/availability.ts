@@ -1,3 +1,4 @@
+import { afxDateFormat } from "@calcom/lib/afintrixDates";
 import type { ConfigType } from "@calcom/dayjs";
 import dayjs from "@calcom/dayjs";
 import type { Availability } from "@calcom/prisma/client";
@@ -153,9 +154,9 @@ export function availabilityAsString(
   };
 
   const timeSpan = (availability: Pick<Availability, "days" | "startTime" | "endTime">) => {
-    return `${new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "numeric", hour12 }).format(
+    return `${afxDateFormat(locale, { hour: "numeric", minute: "numeric", hour12 }).format(
       new Date(availability.startTime.toISOString().slice(0, -1))
-    )} - ${new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "numeric", hour12 }).format(
+    )} - ${afxDateFormat(locale, { hour: "numeric", minute: "numeric", hour12 }).format(
       new Date(availability.endTime.toISOString().slice(0, -1))
     )}`;
   };

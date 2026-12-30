@@ -409,7 +409,7 @@ model User {
   password            UserPassword?
   bio                 String?
   avatarUrl           String?
-  timeZone            String               @default("Europe/London")
+  timeZone            String               @default("America/New_York")
   travelSchedules     TravelSchedule[]
   weekStart           String               @default("Sunday")
   bufferTime          Int                  @default(0)
@@ -591,7 +591,7 @@ model Team {
   inviteTokens           VerificationToken[]
   webhooks               Webhook[]
   timeFormat             Int?
-  timeZone               String                  @default("Europe/London")
+  timeZone               String                  @default("America/New_York")
   weekStart              String                  @default("Sunday")
   apiKeys                ApiKey[]
   credentials            Credential[]

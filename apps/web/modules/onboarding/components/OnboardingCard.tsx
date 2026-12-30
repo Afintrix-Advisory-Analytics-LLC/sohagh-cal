@@ -1,5 +1,6 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -58,7 +59,7 @@ export const OnboardingCard = ({
           {/* Card Header */}
           <div className="mb-2 flex w-full gap-1.5 py-2  md:mb-0 md:py-4">
             <div className="flex w-full flex-col gap-2">
-              <h1 className="font-cal text-xl font-semibold leading-6">{title}</h1>
+              <h1 className="font-cal text-xl font-semibold leading-6">{headingCase(title)}</h1>
               <p className="text-subtle text-sm leading-tight">{subtitle}</p>
             </div>
           </div>

@@ -33,7 +33,7 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     .string()
     .refine((value) => value.startsWith(WEBAPP_URL), {
       params: (value: string) => ({ value }),
-      message: "Redirect URL must start with 'cal.com'",
+      message: "Redirect URL must start with the address of this workspace",
     })
     .optional()
     .safeParse(ctx.query.redirect);
@@ -62,11 +62,11 @@ export const getServerSideProps = async (ctx: GetServerSidePropsContext) => {
     onboardingV3Enabled,
   };
 
-  if ((process.env.NEXT_PUBLIC_DISABLE_SIGNUP === "true" && !token) || signupDisabled) {
+  if ((process.env.NEXT_PUBLIC_DISABLE_SIGNUP !== "false" && !token) || signupDisabled) {
     return {
       redirect: {
         permanent: false,
-        destination: `/auth/error?error=Signup is disabled in this instance`,
+        destination: "/auth/login",
       },
     } as const;
   }

@@ -68,7 +68,7 @@ export const useCalendars = ({ hasSession, lastVisibleDate }: UseCalendarsProps)
   const { dateFrom, dateTo } = getOverlayDateRange(selectedDate, lastVisibleDate);
   const { data: overlayBusyDates, isError } = trpc.viewer.availability.calendarOverlay.useQuery(
     {
-      loggedInUsersTz: timezone || "Europe/London",
+      loggedInUsersTz: timezone || "America/New_York",
       dateFrom,
       dateTo,
       calendarsToLoad: Array.from(set).map((item) => ({

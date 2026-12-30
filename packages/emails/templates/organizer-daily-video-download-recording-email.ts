@@ -64,8 +64,6 @@ export default class OrganizerDailyVideoDownloadRecordingEmail extends BaseEmail
 
     return `${this.getOrganizerStart(organizerTimeFormat)} - ${this.getOrganizerEnd(
       organizerTimeFormat
-    )}, ${this.t(this.getOrganizerStart("dddd").toLowerCase())}, ${this.t(
-      this.getOrganizerStart("MMMM").toLowerCase()
-    )} ${this.getOrganizerStart("D, YYYY")}`;
+    )}, ${this.t(this.getOrganizerStart("dddd").toLowerCase())}, ${this.getOrganizerStart("MM/DD/YY")}`;
   }
 }

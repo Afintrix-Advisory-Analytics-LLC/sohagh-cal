@@ -12,9 +12,9 @@ import Login from "~/auth/login-view";
 
 export const generateMetadata = async () => {
   return await _generateMetadata(
-    (t) => t("login"),
-    (t) => t("login"),
-    undefined,
+    () => "Afintrix - Login",
+    () => "Afintrix - Login",
+    true,
     undefined,
     "/auth/login"
   );

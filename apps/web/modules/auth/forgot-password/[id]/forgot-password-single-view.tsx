@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useReducer, type CSSProperties } from "react";
+import { useEffect, useReducer } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useForm } from "react-hook-form";
 
@@ -22,13 +22,9 @@ function Success() {
   return (
     <>
       <div className="stack-y-6">
-        <div>
-          <h2 className="font-cal text-emphasis mt-6 text-center text-3xl font-extrabold">
-            {t("password_updated")}
-          </h2>
-        </div>
+        <p className="afx-a-msg afx-a-msg--info">You can now sign in with your new password.</p>
         <Button href="/auth/login" className="w-full justify-center">
-          {t("login")}
+          {t("sign_in")}
         </Button>
       </div>
     </>
@@ -40,14 +36,8 @@ function Expired() {
   return (
     <>
       <div className="stack-y-6">
-        <div>
-          <h2 className="font-cal text-emphasis mt-6 text-center text-3xl font-extrabold">{t("whoops")}</h2>
-          <h2 className="text-emphasis text-center text-3xl font-extrabold">{t("request_is_expired")}</h2>
-        </div>
-        <p>{t("request_is_expired_instructions")}</p>
-        <Link
-          href="/auth/forgot-password"
-          className="flex w-full justify-center px-4 py-2 text-sm font-medium text-blue-600 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2">
+                <p>{t("request_is_expired_instructions")}</p>
+        <Link href="/auth/forgot-password" className="afx-a-btn">
           {t("try_again")}
         </Link>
       </div>
@@ -114,14 +104,6 @@ function PasswordResetForm({
     <Form
       className="stack-y-6"
       form={formMethods}
-      style={
-        {
-          "--cal-brand": "#111827",
-          "--cal-brand-emphasis": "#101010",
-          "--cal-brand-text": "white",
-          "--cal-brand-subtle": "#9CA3AF",
-        } as CSSProperties
-      }
       handleSubmit={async (values) => {
         await submitChangePassword({
           password: values.newPassword,
@@ -176,14 +158,14 @@ export default function Page({ requestId, isRequestExpired }: PageProps) {
 
   if (isRequestExpired) {
     return (
-      <AuthContainer showLogo heading={t("reset_password")}>
+      <AuthContainer showLogo heading="This link has expired.">
         <Expired />
       </AuthContainer>
     );
   }
 
   return (
-    <AuthContainer showLogo heading={!success ? t("reset_password") : undefined}>
+    <AuthContainer showLogo heading={!success ? "Choose a new password." : "Password updated."}>
       {success ? <Success /> : <PasswordResetForm form={formMethods} requestId={requestId} />}
     </AuthContainer>
   );

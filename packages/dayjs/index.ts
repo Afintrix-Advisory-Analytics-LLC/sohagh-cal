@@ -10,6 +10,7 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import timeZone from "dayjs/plugin/timezone";
 import toArray from "dayjs/plugin/toArray";
 import utc from "dayjs/plugin/utc";
+import AfintrixFormat from "./plugins/afintrix-format";
 import BusinessDaysPlugin from "./plugins/business-days-plugin";
 
 dayjs.extend(customParseFormat);
@@ -23,6 +24,8 @@ dayjs.extend(timeZone);
 dayjs.extend(toArray);
 dayjs.extend(minmax);
 dayjs.extend(duration);
+// Last, so that it sees a format before the others do.
+dayjs.extend(AfintrixFormat);
 
 export type Dayjs = dayjs.Dayjs;
 

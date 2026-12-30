@@ -95,7 +95,7 @@ export function ScheduleListItem({
             {(schedule.timeZone || displayOptions?.timeZone) && (
               <span className="my-1 flex items-center first-letter:text-xs">
                 <GlobeIcon className="h-3.5 w-3.5" />
-                &nbsp;{schedule.timeZone ?? displayOptions?.timeZone}
+                &nbsp;{(schedule.timeZone ?? displayOptions?.timeZone)?.replace(/_/g, " ")}
               </span>
             )}
           </p>

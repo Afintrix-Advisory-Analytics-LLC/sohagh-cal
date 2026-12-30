@@ -83,6 +83,6 @@ export default class AttendeeDailyVideoDownloadTranscriptEmail extends BaseEmail
 
     return `${this.getInviteeStart(inviteeTimeFormat)} - ${this.getInviteeEnd(inviteeTimeFormat)}, ${this.t(
       this.getInviteeStart("dddd").toLowerCase()
-    )}, ${this.t(this.getInviteeStart("MMMM").toLowerCase())} ${this.getInviteeStart("D, YYYY")}`;
+    )}, ${this.getInviteeStart("MM/DD/YY")}`;
   }
 }

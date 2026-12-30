@@ -1,3 +1,4 @@
+import { headingCase } from "@calcom/lib/headingCase";
 import { type TFunction } from "i18next";
 import { cookies, headers } from "next/headers";
 
@@ -29,9 +30,9 @@ const _generateMetadataWithoutImage = async (
   const canonical = buildCanonical({ path: _pathname, origin: origin ?? CAL_URL });
   const t = await getTranslate();
 
-  const title = getTitle(t);
+  const title = headingCase(getTitle(t));
   const description = getDescription(t);
-  const titleSuffix = `| ${APP_NAME}`;
+  const titleSuffix = `- ${APP_NAME}`;
   const displayedTitle = title.includes(titleSuffix) || hideBranding ? title : `${title} ${titleSuffix}`;
   const metadataBase = new URL(IS_CALCOM ? getCalcomUrl() : WEBAPP_URL);
 
@@ -89,7 +90,7 @@ export const _generateMetadataForStaticPage = async (
 ) => {
   const _pathname = pathname ?? "";
   const canonical = buildCanonical({ path: _pathname, origin: origin ?? CAL_URL });
-  const titleSuffix = `| ${APP_NAME}`;
+  const titleSuffix = `- ${APP_NAME}`;
   const displayedTitle = title.includes(titleSuffix) || hideBranding ? title : `${title} ${titleSuffix}`;
   const metadataBase = new URL(IS_CALCOM ? getCalcomUrl() : WEBAPP_URL);
 

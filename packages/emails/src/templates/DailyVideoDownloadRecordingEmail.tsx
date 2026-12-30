@@ -15,32 +15,12 @@ interface DailyVideoDownloadRecordingEmailProps {
 export const DailyVideoDownloadRecordingEmail = (
   props: DailyVideoDownloadRecordingEmailProps & Partial<React.ComponentProps<typeof V2BaseEmailHtml>>
 ) => {
-  const image = `${WEBAPP_URL}/emails/logo.png`;
   return (
     <V2BaseEmailHtml
       subject={props.language("download_your_recording", {
         title: props.title,
         date: props.date,
       })}>
-      <div style={{ width: "89px", marginBottom: "35px" }}>
-        <a href={WEBAPP_URL} target="_blank" rel="noreferrer">
-          <img
-            height="19"
-            src={image}
-            style={{
-              border: "0",
-              display: "block",
-              outline: "none",
-              textDecoration: "none",
-              height: "19px",
-              width: "100%",
-              fontSize: "13px",
-            }}
-            width="89"
-            alt=""
-          />
-        </a>
-      </div>
       <p
         style={{
           fontSize: "32px",
@@ -60,7 +40,7 @@ export const DailyVideoDownloadRecordingEmail = (
 
       <div
         style={{
-          backgroundColor: "#F3F4F6",
+          backgroundColor: "#EDF0FC",
           padding: "32px",
           marginBottom: "40px",
         }}>
@@ -88,10 +68,7 @@ export const DailyVideoDownloadRecordingEmail = (
       </div>
 
       <p style={{ fontWeight: 500, lineHeight: "20px", marginTop: "8px" }}>
-        {props.language("link_valid_for_12_hrs_description")}{" "}
-        <a href="https://cal.com/docs/enterprise-features/teams/cal-video-recordings">
-          {props.language("here")}
-        </a>
+        {props.language("link_valid_for_12_hrs_description")}
       </p>
 
       <p style={{ fontWeight: 400, lineHeight: "24px", marginTop: "32px", marginBottom: "8px" }}>

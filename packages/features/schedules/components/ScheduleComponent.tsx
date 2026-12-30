@@ -369,7 +369,7 @@ const TimeRangeField = ({
     <div className={cn("flex flex-row gap-2 sm:gap-3", className)}>
       <LazySelect
         userTimeFormat={userTimeFormat}
-        className="block w-[90px] sm:w-[100px]"
+        className="block w-[100px] sm:w-[100px]"
         isDisabled={disabled}
         value={value.start}
         menuPlacement="bottom"
@@ -388,7 +388,7 @@ const TimeRangeField = ({
       <span className="text-default w-2 self-center"> - </span>
       <LazySelect
         userTimeFormat={userTimeFormat}
-        className="block w-[90px] rounded-md sm:w-[100px]"
+        className="block w-[100px] rounded-md sm:w-[100px]"
         isDisabled={disabled}
         value={value.end}
         min={value.start}
@@ -405,7 +405,7 @@ const TimeRangeField = ({
 export function parseTimeString(input: string, timeFormat: number | null): Date | null {
   if (!input.trim()) return null;
 
-  const formats = timeFormat === 12 ? ["h:mma", "HH:mm"] : ["HH:mm", "h:mma"];
+  const formats = timeFormat !== 24 ? ["h:mma", "HH:mm"] : ["HH:mm", "h:mma"];
   const parsed = dayjs(input, formats, true); // strict parsing
 
   if (!parsed.isValid()) return null;
@@ -454,7 +454,7 @@ const LazySelect = ({
       if (actionMeta.action === "input-change" && newValue.trim()) {
         const trimmedValue = newValue.trim();
 
-        const formats = userTimeFormat === 12 ? ["h:mma", "HH:mm"] : ["HH:mm", "h:mma"];
+        const formats = userTimeFormat !== 24 ? ["h:mma", "HH:mm"] : ["HH:mm", "h:mma"];
         const parsedTime = dayjs(trimmedValue, formats, true);
         const looksLikeTime = /^\d{1,2}:\d{2}(a|p|am|pm)?$/i.test(trimmedValue);
 
@@ -502,7 +502,7 @@ const LazySelect = ({
             const manualOption: IOption = {
               label: dayjs(parsedTime)
                 .utc()
-                .format(userTimeFormat === 12 ? "h:mma" : "HH:mm"),
+                .format(userTimeFormat !== 24 ? "h:mma" : "HH:mm"),
               value: parsedTimestamp,
             };
             return [manualOption, ...dropdownOptions];
@@ -522,7 +522,7 @@ const LazySelect = ({
           value: currentValue,
           label: dayjs(value)
             .utc()
-            .format(userTimeFormat === 12 ? "h:mma" : "HH:mm"),
+            .format(userTimeFormat !== 24 ? "h:mma" : "HH:mm"),
         }
       : null);
 
@@ -582,7 +582,7 @@ const useOptions = (timeFormat: number | null) => {
         value: t.toDate().valueOf(),
         label: dayjs(t)
           .utc()
-          .format(timeFormat === 12 ? "h:mma" : "HH:mm"),
+          .format(timeFormat !== 24 ? "h:mma" : "HH:mm"),
       });
     }
     // allow 23:59
@@ -590,7 +590,7 @@ const useOptions = (timeFormat: number | null) => {
       value: end.toDate().valueOf(),
       label: dayjs(end)
         .utc()
-        .format(timeFormat === 12 ? "h:mma" : "HH:mm"),
+        .format(timeFormat !== 24 ? "h:mma" : "HH:mm"),
     });
     return options;
   }, [timeFormat]);
@@ -608,7 +608,7 @@ const useOptions = (timeFormat: number | null) => {
             value: currentValue,
             label: dayjs(current)
               .utc()
-              .format(timeFormat === 12 ? "h:mma" : "HH:mm"),
+              .format(timeFormat !== 24 ? "h:mma" : "HH:mm"),
           };
           setFilteredOptions([customOption]);
         }

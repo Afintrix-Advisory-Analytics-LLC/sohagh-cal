@@ -1,5 +1,7 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
+import { AfintrixFoot } from "@components/ui/AfintrixFoot";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import type { Dispatch, ReactElement, ReactNode, SetStateAction } from "react";
@@ -11,7 +13,6 @@ import { useFormbricks } from "@calcom/web/modules/formbricks/hooks/useFormbrick
 import { useRedirectToLoginIfUnauthenticated } from "@calcom/web/modules/auth/hooks/useRedirectToLoginIfUnauthenticated";
 import { useRedirectToOnboardingIfNeeded } from "@calcom/web/modules/auth/hooks/useRedirectToOnboardingIfNeeded";
 
-import TimezoneChangeDialog from "@calcom/web/modules/settings/components/TimezoneChangeDialog";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import classNames from "@calcom/ui/classNames";
 import { Button } from "@calcom/ui/components/button";
@@ -30,15 +31,12 @@ import { useAppTheme } from "./useAppTheme";
 const Layout = (props: LayoutProps) => {
   const { banners, bannersHeight } = useBanners();
 
-  useFormbricks();
-
   return (
     <>
       <div>
         <Toaster position="bottom-right" />
       </div>
 
-      <TimezoneChangeDialog />
       <DynamicModals />
 
       <div className="flex min-h-screen flex-col">
@@ -162,7 +160,7 @@ export function ShellMain(props: LayoutProps) {
                       "font-cal text-emphasis max-w-28 sm:max-w-72 md:max-w-80 hidden truncate text-lg font-semibold tracking-wide sm:text-xl md:block xl:max-w-full",
                       props.smallHeading ? "text-base" : "text-xl"
                     )}>
-                    {!isLocaleReady ? <SkeletonText invisible /> : props.heading}
+                    {!isLocaleReady ? <SkeletonText invisible /> : headingCase(props.heading)}
                   </h3>
                 )}
                 {props.subtitle && (
@@ -202,7 +200,7 @@ function MainContainer({
   ...props
 }: LayoutProps) {
   return (
-    <main className="bg-default relative z-0 flex-1 focus:outline-none">
+    <main className="bg-default relative z-0 flex flex-1 flex-col pb-20 focus:outline-none md:pb-2">
       {/* show top navigation for md and smaller (tablet and phones) */}
       {TopNavContainerProp}
       <div className="max-w-full p-2 sm:p-4 lg:p-6">
@@ -212,6 +210,7 @@ function MainContainer({
         {/* show bottom navigation for md and smaller (tablet and phones) on pages where back button doesn't exist */}
         {!props.backPath ? MobileNavigationContainerProp : null}
       </div>
+      <AfintrixFoot />
     </main>
   );
 }

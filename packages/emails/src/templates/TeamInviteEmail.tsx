@@ -33,21 +33,6 @@ export const TeamInviteEmail = (
       <p style={{ fontSize: "24px", marginBottom: "16px", textAlign: "center" }}>
         <>{heading}</>
       </p>
-      <img
-        style={{
-          borderRadius: "16px",
-          height: "270px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-        src={
-          IS_PRODUCTION
-            ? `${WEBAPP_URL}/emails/calendar-email-hero.png`
-            : "http://localhost:3000/emails/calendar-email-hero.png"
-        }
-        alt=""
-      />
       <p
         style={{
           fontWeight: 400,
@@ -94,11 +79,11 @@ export const TeamInviteEmail = (
         </p>
       </div>
 
-      <div style={{ borderTop: "1px solid #E1E1E1", marginTop: "32px", paddingTop: "32px" }}>
+      <div style={{ borderTop: "1px solid #C8D1F5", marginTop: "32px", paddingTop: "32px" }}>
         <p style={{ fontWeight: 400, margin: 0 }}>
           <>
             {props.language("have_any_questions")}{" "}
-            <a href="mailto:support@cal.com" style={{ color: "#3E3E3E" }} target="_blank" rel="noreferrer">
+            <a href="mailto:support@afintrix.com" style={{ color: "#1E39D6" }} target="_blank" rel="noreferrer">
               <>{props.language("contact")}</>
             </a>{" "}
             {props.language("our_support_team")}
@@ -219,8 +204,7 @@ export const TeamInviteEmail = (
               values={{ teamName, invitedBy, appName: APP_NAME }}
             />
           )}{" "}
-          {appName} is the event-juggling scheduler that enables you and your team to schedule meetings
-          without the email tennis.
+          With {appName}, you and your team can schedule meetings without long email exchanges.
         </>
       );
     }
@@ -241,8 +225,7 @@ export const TeamInviteEmail = (
               values={{ teamName, parentTeamName: parentTeamName ?? "", invitedBy, appName: APP_NAME }}
             />
           )}{" "}
-          {appName} is the event-juggling scheduler that enables you and your team to schedule meetings
-          without the email tennis.
+          With {appName}, you and your team can schedule meetings without long email exchanges.
         </>
       );
     }

@@ -22,5 +22,5 @@ export function getFormattedDate(calEvent: CalendarEvent, attendee: Person): str
 
   return `${getInviteeStart(inviteeTimeFormat)} - ${getInviteeEnd(inviteeTimeFormat)}, ${t(
     getInviteeStart("dddd").toLowerCase()
-  )}, ${t(getInviteeStart("MMMM").toLowerCase())} ${getInviteeStart("D, YYYY")}`;
+  )}, ${getInviteeStart("MM/DD/YY")}`;
 }

@@ -1,0 +1,129 @@
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("../../fonts/afintrix/Poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("../../fonts/afintrix/Poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("../../fonts/afintrix/Poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../../fonts/afintrix/Poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-display: swap; src: url("../../fonts/afintrix/Montserrat-600.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-display: swap; src: url("../../fonts/afintrix/Montserrat-700.woff2") format("woff2"); }
+
+/* The stock color scales that some pages use directly, moved onto the palette */
+@theme {
+  --color-gray-50: #F9FAFD; --color-gray-100: #F6F7FB; --color-gray-200: #E4E7F0; --color-gray-300: #C9CEDF; --color-gray-400: #9AA0B8;
+  --color-gray-500: #70788F; --color-gray-600: #70788F; --color-gray-700: #393A56; --color-gray-800: #393A56; --color-gray-900: #0E1340; --color-gray-950: #0E1340;
+  --color-zinc-50: #F9FAFD; --color-zinc-100: #F6F7FB; --color-zinc-200: #E4E7F0; --color-zinc-300: #C9CEDF; --color-zinc-400: #9AA0B8;
+  --color-zinc-500: #70788F; --color-zinc-600: #70788F; --color-zinc-700: #393A56; --color-zinc-800: #393A56; --color-zinc-900: #0E1340; --color-zinc-950: #0c101a;
+  --color-neutral-50: #F9FAFD; --color-neutral-100: #F6F7FB; --color-neutral-200: #E4E7F0; --color-neutral-300: #C9CEDF; --color-neutral-400: #9AA0B8;
+  --color-neutral-500: #70788F; --color-neutral-600: #70788F; --color-neutral-700: #393A56; --color-neutral-800: #393A56; --color-neutral-900: #0E1340;
+  --color-slate-50: #F9FAFD; --color-slate-100: #F6F7FB; --color-slate-200: #E4E7F0; --color-slate-300: #C9CEDF; --color-slate-400: #9AA0B8; --color-slate-500: #70788F; --color-slate-700: #393A56; --color-slate-900: #0E1340;
+  --color-blue-50: #EEF1FD; --color-blue-100: #EEF1FD; --color-blue-200: #8FA0EC; --color-blue-300: #8FA0EC; --color-blue-400: #8FA0EC;
+  --color-blue-500: #1E39D6; --color-blue-600: #1E39D6; --color-blue-700: #121CA4; --color-blue-800: #121CA4; --color-blue-900: #0E1340;
+  --color-indigo-50: #EEF1FD; --color-indigo-100: #EEF1FD; --color-indigo-500: #1E39D6; --color-indigo-600: #1E39D6; --color-indigo-700: #121CA4;
+  --color-sky-50: #EEF1FD; --color-sky-100: #EEF1FD; --color-sky-500: #1E39D6; --color-sky-600: #1E39D6; --color-sky-700: #121CA4;
+  --color-cyan-500: #1E39D6; --color-violet-500: #1E39D6; --color-purple-50: #EEF1FD; --color-purple-100: #EEF1FD; --color-purple-500: #121CA4; --color-purple-600: #121CA4; --color-purple-700: #121CA4; --color-pink-500: #B78023; --color-rose-500: #C0392B;
+  --color-red-50: #FCEEEC; --color-red-100: #FCEEEC; --color-red-200: #FCEEEC; --color-red-300: #C0392B; --color-red-400: #C0392B; --color-red-500: #C0392B; --color-red-600: #C0392B; --color-red-700: #C0392B; --color-red-800: #C0392B; --color-red-900: #C0392B;
+  --color-green-50: #ECF7F0; --color-green-100: #ECF7F0; --color-green-200: #ECF7F0; --color-green-400: #15803D; --color-green-500: #15803D; --color-green-600: #15803D; --color-green-700: #15803D; --color-green-800: #15803D; --color-green-900: #15803D;
+  --color-emerald-50: #ECF7F0; --color-emerald-100: #ECF7F0; --color-emerald-400: #15803D; --color-emerald-500: #15803D; --color-emerald-600: #15803D; --color-emerald-700: #15803D;
+  --color-teal-500: #15803D; --color-teal-600: #15803D;
+  --color-yellow-50: #FDF5E7; --color-yellow-100: #FDF5E7; --color-yellow-200: #FDF5E7; --color-yellow-300: #D5AA55; --color-yellow-400: #D5AA55; --color-yellow-500: #D5AA55; --color-yellow-600: #B45309; --color-yellow-700: #B45309; --color-yellow-800: #B45309; --color-yellow-900: #8A5E12;
+  --color-amber-50: #FDF5E7; --color-amber-100: #FDF5E7; --color-amber-400: #D5AA55; --color-amber-500: #D5AA55; --color-amber-600: #B45309; --color-amber-700: #B45309;
+  --color-orange-50: #FDF5E7; --color-orange-100: #FDF5E7; --color-orange-200: #FDF5E7; --color-orange-400: #D5AA55; --color-orange-500: #B45309; --color-orange-600: #B45309; --color-orange-700: #B45309; --color-orange-800: #B45309; --color-orange-900: #8A5E12;
+}
+
+/* Headings */
+.light :is(h1, h2, h3):not(.afx-a-brand *),
+html:not(.dark) :is(h1, h2, h3):not(.afx-a-brand *) {
+  color: var(--ax-heading);
+}
+:is(h1, h2, h3, h4, .font-cal) {
+  font-family: var(--ax-font-head);
+  letter-spacing: normal;
+}
+
+/* Sentences that the app marks up as headings stay plain text */
+:is(h2, h3, h4).text-subtle:not([class*="font-semibold"]),
+:is(h2, h3, h4).text-default:not([class*="font-"]) {
+  font-family: var(--ax-font-body);
+  font-weight: 400;
+}
+.light :is(h2, h3, h4).text-subtle:not([class*="font-semibold"]),
+html:not(.dark) :is(h2, h3, h4).text-default:not([class*="font-"]),
+html:not(.dark) :is(h2, h3, h4).text-subtle:not([class*="font-semibold"]) {
+  color: var(--ax-text);
+}
+
+/* Buttons: blue with white text, or white with navy text */
+:is(button, a).afx-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+:is(button, a).afx-btn--secondary {
+  border-color: var(--cal-border-subtle);
+}
+html:not(.dark) :is(button, a).afx-btn--secondary:not(:disabled) {
+  color: var(--ax-heading);
+}
+
+/* Fields */
+html:not(.dark) :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  background-color: var(--ax-field);
+}
+:is(input, textarea, select)::placeholder {
+  color: var(--ax-faint);
+}
+
+/* Person pictures keep the gold ring */
+.afx-avatar {
+  box-shadow: 0 0 0 2px #D5AA55;
+}
+
+/* Footer of every page */
+.afx-foot {
+  margin-top: auto;
+  padding: 24px 16px 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cal-text-subtle);
+}
+.afx-public {
+  display: contents;
+}
+.afx-foot--out {
+  display: none;
+}
+body:not(:has(.afx-foot--in, .afx-a-foot)) .afx-public {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+body:not(:has(.afx-foot--in, .afx-a-foot)) .afx-public > :not(.afx-foot, [hidden]) {
+  flex: 1 0 auto;
+  height: auto;
+  min-height: 0;
+}
+body:not(:has(.afx-foot--in, .afx-a-foot)) .afx-foot--out {
+  display: block;
+}
+/* A page inside a page carries only one footer */
+body:not(:has(.afx-foot--in, .afx-a-foot)) .afx-public .afx-public {
+  min-height: 0;
+}
+body:not(:has(.afx-foot--in, .afx-a-foot)) .afx-public .afx-public > .afx-foot--out {
+  display: none;
+}
+
+/* Text without a color of its own */
+body {
+  color: var(--cal-text);
+}
+html:not(.dark) body {
+  background-color: var(--ax-canvas);
+}
+
+/* A field with a fixed start or end is one surface */
+html:not(.dark) :has(> input.bg-transparent) {
+  background-color: var(--ax-field);
+}
+html:not(.dark) :has(> input.bg-transparent) > :is(input, div) {
+  background-color: transparent;
+}

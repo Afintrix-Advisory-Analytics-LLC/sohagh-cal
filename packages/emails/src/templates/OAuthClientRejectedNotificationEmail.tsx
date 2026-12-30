@@ -49,7 +49,7 @@ export const OAuthClientRejectedNotificationEmail = ({
           marginTop: "10px",
           borderRadius: "6px",
           borderCollapse: "separate",
-          border: "solid #e5e7eb 1px",
+          border: "solid #C8D1F5 1px",
         }}
         width="100%">
         <tbody>
@@ -57,25 +57,25 @@ export const OAuthClientRejectedNotificationEmail = ({
             <td
               style={{
                 padding: "12px",
-                borderBottom: "1px solid #e5e7eb",
+                borderBottom: "1px solid #C8D1F5",
                 fontWeight: 600,
                 width: "30%",
               }}>
               {language("client_name")}
             </td>
-            <td style={{ padding: "12px", borderBottom: "1px solid #e5e7eb" }}>{clientName}</td>
+            <td style={{ padding: "12px", borderBottom: "1px solid #C8D1F5" }}>{clientName}</td>
           </tr>
           <tr style={{ lineHeight: "24px" }}>
             <td
               style={{
                 padding: "12px",
-                borderBottom: "1px solid #e5e7eb",
+                borderBottom: "1px solid #C8D1F5",
                 fontWeight: 600,
                 width: "30%",
               }}>
               {language("client_id")}
             </td>
-            <td style={{ padding: "12px", borderBottom: "1px solid #e5e7eb" }}>
+            <td style={{ padding: "12px", borderBottom: "1px solid #C8D1F5" }}>
               <code style={{ fontSize: "12px" }}>{clientId}</code>
             </td>
           </tr>

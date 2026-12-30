@@ -3,14 +3,14 @@
 // eslint-disable-next-line no-restricted-imports
 import { debounce } from "lodash";
 import Link from "next/link";
-import type { CSSProperties, SyntheticEvent } from "react";
+import type { SyntheticEvent } from "react";
 import React from "react";
 
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { Button } from "@calcom/ui/components/button";
-import { EmailField } from "@calcom/ui/components/form";
 
 import AuthContainer from "@components/ui/AuthContainer";
+import { AuthField } from "@components/ui/AuthField";
 
 export type PageProps = {
   csrfToken?: string;
@@ -85,7 +85,7 @@ export default function ForgotPassword(props: PageProps) {
 
   const Success = () => {
     return (
-      <div className="stack-y-6 text-sm leading-normal ">
+      <div className="stack-y-4 text-sm leading-normal">
         <p className="">{t("password_reset_email", { email })}</p>
         <p className="">{t("password_reset_leading")}</p>
         {error && <p className="text-center text-red-600">{error.message}</p>}
@@ -99,7 +99,8 @@ export default function ForgotPassword(props: PageProps) {
   return (
     <AuthContainer
       showLogo
-      heading={!success ? t("forgot_password") : t("reset_link_sent")}
+      heading={!success ? "Reset your password." : "Check your email."}
+      text={!success ? "We will email you a link to choose a new password." : undefined}
       footerText={
         !success && (
           <>
@@ -112,39 +113,28 @@ export default function ForgotPassword(props: PageProps) {
       {success && <Success />}
       {!success && (
         <>
-          <div className="stack-y-6">{error && <p className="text-red-600">{error.message}</p>}</div>
+          {error && (
+            <p className="afx-a-msg afx-a-msg--error" role="alert">
+              {error.message}
+            </p>
+          )}
           <form
-            className="stack-y-6"
             onSubmit={handleSubmit}
-            action="#"
-            style={
-              {
-                "--cal-brand": "#111827",
-                "--cal-brand-emphasis": "#101010",
-                "--cal-brand-text": "Black",
-                "--cal-brand-subtle": "#9CA3AF",
-              } as CSSProperties
-            }>
+            action="#">
             <input name="csrfToken" type="hidden" defaultValue={csrfToken} hidden />
-            <EmailField
+            <AuthField
               onChange={handleChange}
               id="email"
               name="email"
-              label={t("email_address")}
-              placeholder="john.doe@example.com"
+              type="email"
+              label="Email"
+              autoComplete="email"
+              placeholder="name@afintrix.com"
               required
             />
-            <div className="stack-y-2">
-              <Button
-                className="w-full justify-center"
-                type="submit"
-                color="secondary"
-                disabled={loading}
-                aria-label={t("request_password_reset")}
-                loading={loading}>
-                {t("request_password_reset")}
-              </Button>
-            </div>
+            <button className="afx-a-btn" type="submit" disabled={loading}>
+              Send reset link
+            </button>
           </form>
         </>
       )}

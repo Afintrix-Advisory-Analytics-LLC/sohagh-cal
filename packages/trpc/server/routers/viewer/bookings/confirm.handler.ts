@@ -249,7 +249,7 @@ export const confirmHandler = async ({ ctx, input }: ConfirmOptions) => {
       name: booking.user?.name || "Nameless",
       username: booking.user?.username || undefined,
       usernameInOrg: organizerOrganizationProfile?.username || undefined,
-      timeZone: booking.user?.timeZone || "Europe/London",
+      timeZone: booking.user?.timeZone || "America/New_York",
       timeFormat: getTimeFormatStringFromUserTimeFormat(booking.user?.timeFormat),
       language: { translate: tOrganizer, locale: booking.user?.locale ?? "en" },
     },

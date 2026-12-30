@@ -34,3 +34,16 @@ Thumbs.db
 
 # Examples and docs
 docs
+
+# Afintrix
+cal.env
+cal.env.example
+.env
+.env.*
+compose.yml
+docker-compose.yml
+Dockerfile
+.claude
+.cursor
+.changeset
+example-apps

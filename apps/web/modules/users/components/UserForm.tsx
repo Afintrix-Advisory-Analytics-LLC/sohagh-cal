@@ -76,7 +76,6 @@ export function UserForm({
 
   const timeFormatOptions = [
     { value: 12, label: t("12_hour") },
-    { value: 24, label: t("24_hour") },
   ];
 
   const weekStartOptions = useMemo(
@@ -98,7 +97,7 @@ export function UserForm({
   ];
 
   const identityProviderOptions = [
-    { value: "CAL", label: "CAL" },
+    { value: "CAL", label: "Afintrix" },
     { value: "GOOGLE", label: "GOOGLE" },
   ];
 
@@ -122,7 +121,7 @@ export function UserForm({
         value: defaultValues?.timeFormat || 12,
         label: timeFormatOptions.find((option) => option.value === defaultValues?.timeFormat)?.label || "12",
       },
-      timeZone: defaultValues?.timeZone || "",
+      timeZone: defaultValues?.timeZone || "America/New_York",
       weekStart: {
         value: defaultValues?.weekStart || weekStartOptions[0].value,
         label:

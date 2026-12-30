@@ -76,6 +76,7 @@ export function Avatar(props: AvatarProps) {
       data-testid={props?.["data-testid"]}
       className={classNames(
         avatarClass,
+        "afx-avatar",
         indicator ? "overflow-visible" : "overflow-hidden",
         props.className
       )}>

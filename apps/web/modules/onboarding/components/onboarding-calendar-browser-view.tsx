@@ -94,7 +94,7 @@ export const OnboardingCalendarBrowserView = () => {
         }}>
         <div className="flex items-center gap-2 px-4 py-3">
           <span className="text-default text-sm font-semibold">
-            {dayjs(startDate).format("MMM D")}
+            {dayjs(startDate).format("MM/DD/YY")}
             <span className="mx-1">–</span>
             {dayjs(endDate).format("MMM D, YYYY")}
           </span>

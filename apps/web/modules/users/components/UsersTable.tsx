@@ -159,7 +159,7 @@ export function UsersTable() {
                     </div>
                   </div>
                 </Cell>
-                <Cell>{user.timeZone}</Cell>
+                <Cell>{user.timeZone.replace(/_/g, " ")}</Cell>
                 <Cell>
                   <Badge className="capitalize" variant={user.role === "ADMIN" ? "red" : "gray"}>
                     {user.role.toLowerCase()}

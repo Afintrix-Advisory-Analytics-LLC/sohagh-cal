@@ -1,3 +1,4 @@
+import { afxDateFormat } from "../afintrixDates";
 import { z } from "zod";
 
 import type { Dayjs } from "@calcom/dayjs";
@@ -28,8 +29,8 @@ export const formatTime = (
   return timeZone
     ? dayjs(date)
         .tz(timeZone)
-        .format(timeFormat === 12 ? "h:mma" : "HH:mm")
-    : dayjs(date).format(timeFormat === 12 ? "h:mma" : "HH:mm");
+        .format(timeFormat === 24 ? "HH:mm" : "h:mma")
+    : dayjs(date).format(timeFormat === 24 ? "HH:mm" : "h:mma");
 };
 
 /**
@@ -59,7 +60,7 @@ export const formatLocalizedDateTime = (
   locale: string | undefined = undefined
 ) => {
   const theDate = date instanceof dayjs ? (date as Dayjs).toDate() : (date as Date);
-  return Intl.DateTimeFormat(locale, options).format(theDate);
+  return afxDateFormat(locale, options).format(theDate);
 };
 
 /**

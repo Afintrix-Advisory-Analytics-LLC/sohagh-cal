@@ -1,5 +1,6 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ForwardRefExoticComponent, ReactNode } from "react";
@@ -134,7 +135,7 @@ export function DialogHeader(props: DialogHeaderProps) {
             data-testid="dialog-title"
             className="text-semibold text-emphasis font-cal text-xl"
             id="modal-title">
-            {props.title}
+            {headingCase(props.title)}
           </h2>
           {props.subtitle && (
             <p className="text-subtle text-sm" data-testid="dialog-subtitle">

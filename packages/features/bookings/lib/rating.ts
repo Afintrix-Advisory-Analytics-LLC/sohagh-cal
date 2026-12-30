@@ -8,11 +8,11 @@ export const MAX_RATING = 5;
 export const DEFAULT_RATING = 3;
 
 export const RATING_OPTIONS: RatingOption[] = [
-  { value: 1, emoji: "😠" },
-  { value: 2, emoji: "🙁" },
-  { value: 3, emoji: "😐" },
-  { value: 4, emoji: "😄" },
-  { value: 5, emoji: "😍" },
+  { value: 1, emoji: "1" },
+  { value: 2, emoji: "2" },
+  { value: 3, emoji: "3" },
+  { value: 4, emoji: "4" },
+  { value: 5, emoji: "5" },
 ];
 
 /**

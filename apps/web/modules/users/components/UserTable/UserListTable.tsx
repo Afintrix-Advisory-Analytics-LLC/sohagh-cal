@@ -1,5 +1,6 @@
 "use client";
 
+import { easternDate } from "@calcom/lib/afintrixDates";
 import { checkAdminOrOwner } from "@calcom/features/auth/lib/checkAdminOrOwner";
 import { ColumnFilterType, convertFacetedValuesToMap, type FacetedValue } from "@calcom/features/data-table";
 import { WEBAPP_URL } from "@calcom/lib/constants";
@@ -445,7 +446,7 @@ function UserListTableContent({
           },
         },
         cell: ({ row }: CellContext<UserTableUser, unknown>) => (
-          <div>{row.original.lastActiveAt?.toLocaleDateString() ?? ""}</div>
+          <div>{row.original.lastActiveAt ? easternDate(row.original.lastActiveAt) : ""}</div>
         ),
       },
       {
@@ -460,7 +461,7 @@ function UserListTableContent({
           },
         },
         cell: ({ row }: CellContext<UserTableUser, unknown>) => (
-          <div>{row.original.createdAt?.toLocaleDateString() ?? ""}</div>
+          <div>{row.original.createdAt ? easternDate(row.original.createdAt) : ""}</div>
         ),
       },
       {
@@ -475,7 +476,7 @@ function UserListTableContent({
           },
         },
         cell: ({ row }: CellContext<UserTableUser, unknown>) => (
-          <div>{row.original.updatedAt?.toLocaleDateString() ?? ""}</div>
+          <div>{row.original.updatedAt ? easternDate(row.original.updatedAt) : ""}</div>
         ),
       },
       {

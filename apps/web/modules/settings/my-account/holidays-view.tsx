@@ -2,7 +2,6 @@
 
 import dayjs from "@calcom/dayjs";
 import SettingsHeader from "@calcom/features/settings/appDir/SettingsHeader";
-import { getHolidayEmoji } from "@calcom/lib/holidays/getHolidayEmoji";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import type { RouterOutputs } from "@calcom/trpc/react";
 import { trpc } from "@calcom/trpc/react";
@@ -38,15 +37,6 @@ function HolidaysCTA() {
 type HolidayWithStatus = RouterOutputs["viewer"]["holidays"]["getUserSettings"]["holidays"][number];
 type Country = { code: string; name: string };
 
-const getFlagEmoji = (countryCode: string): string | null => {
-  if (countryCode.length !== 2) return null;
-  const codePoints = countryCode
-    .toUpperCase()
-    .split("")
-    .map((char) => 127397 + char.charCodeAt(0));
-  return String.fromCodePoint(...codePoints);
-};
-
 const CountrySelector = memo(function CountrySelector({
   countries,
   value,
@@ -64,10 +54,9 @@ const CountrySelector = memo(function CountrySelector({
     () => [
       { value: "", label: t("select_country") },
       ...countries.map((country) => {
-        const flag = getFlagEmoji(country.code);
         return {
           value: country.code,
-          label: flag ? `${flag} ${country.name}` : country.name,
+          label: country.name,
         };
       }),
     ],
@@ -78,8 +67,7 @@ const CountrySelector = memo(function CountrySelector({
     if (!value) return { value: "", label: t("select_country") };
     const country = countries.find((c) => c.code === value);
     if (!country) return { value, label: value };
-    const flag = getFlagEmoji(country.code);
-    return { value, label: flag ? `${flag} ${country.name}` : country.name };
+    return { value, label: country.name };
   }, [value, countries, t]);
 
   if (isLoading) {
@@ -106,13 +94,12 @@ const HolidayListItem = memo(function HolidayListItem({
   isToggling: boolean;
 }) {
   const formattedDate = holiday.date ? dayjs(holiday.date).format("D MMM, YYYY") : null;
-  const emoji = getHolidayEmoji(holiday.name);
 
   return (
     <div className="border-subtle flex items-center justify-between border-b px-5 py-4 last:border-b-0">
       <div className="flex items-center gap-3">
         <div className="bg-subtle flex h-10 w-10 items-center justify-center rounded-lg">
-          <span className="text-xl">{emoji}</span>
+          <Icon name="calendar-days" className="text-subtle h-5 w-5" />
         </div>
         <div>
           <p className={holiday.enabled ? "text-emphasis font-medium" : "text-muted font-medium"}>

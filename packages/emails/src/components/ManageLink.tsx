@@ -46,12 +46,12 @@ export function ManageLink(props: { calEvent: CalendarEvent; attendee: Person })
     return (
       <div
         style={{
-          fontFamily: "Roboto, Helvetica, sans-serif",
+          fontFamily: "Poppins, Arial, Helvetica, sans-serif",
           fontSize: "16px",
           fontWeight: 500,
           lineHeight: "0px",
           textAlign: "left",
-          color: "#101010",
+          color: "#1B1E2B",
         }}>
         <p
           style={{
@@ -60,20 +60,20 @@ export function ManageLink(props: { calEvent: CalendarEvent; attendee: Person })
             textAlign: "center",
             width: "100%",
           }}>
-          {(shouldDisplayRescheduleLink || hasCancelLink) && <>{t("need_to_make_a_change")}</>}
+          {(shouldDisplayRescheduleLink || hasCancelLink) && <>{t("need_to_make_a_change")} </>}
           {shouldDisplayRescheduleLink && (
             <span>
               <a
                 href={rescheduleLink}
                 style={{
-                  color: "#374151",
+                  color: "#1E39D6",
                   marginLeft: "5px",
                   marginRight: "5px",
                   textDecoration: "underline",
                 }}>
                 <>{t("reschedule")}</>
               </a>
-              {hasCancelLink && <>{t("or_lowercase")}</>}
+              {hasCancelLink && <> {t("or_lowercase")} </>}
             </span>
           )}
           {hasCancelLink && (
@@ -81,7 +81,7 @@ export function ManageLink(props: { calEvent: CalendarEvent; attendee: Person })
               <a
                 href={cancelLink}
                 style={{
-                  color: "#374151",
+                  color: "#1E39D6",
                   marginLeft: "5px",
                   textDecoration: "underline",
                 }}>
@@ -103,7 +103,7 @@ export function ManageLink(props: { calEvent: CalendarEvent; attendee: Person })
               <a
                 href={bookingLink}
                 style={{
-                  color: "#374151",
+                  color: "#1E39D6",
                   marginLeft: "5px",
                   textDecoration: "underline",
                 }}>

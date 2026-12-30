@@ -1,5 +1,6 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
 import type { TFunction } from "i18next";
 import { signOut } from "next-auth/react";
 import { usePathname, useRouter } from "next/navigation";
@@ -150,11 +151,7 @@ const OnboardingPage = (props: PageProps) => {
   return (
     <div
       className={classNames(
-        "text-emphasis min-h-screen [--cal-brand:#111827] dark:[--cal-brand:#FFFFFF]",
-        "[--cal-brand-emphasis:#101010] dark:[--cal-brand-emphasis:#e1e1e1]",
-        "[--cal-brand-subtle:#9CA3AF]",
-        "[--cal-brand-text:#FFFFFF]  dark:[--cal-brand-text:#000000]",
-        "[--cal-brand-accent:#FFFFFF] dark:[--cal-brand-accent:#000000]"
+        "text-emphasis min-h-screen"
       )}
       data-testid="onboarding"
       key={pathname}>
@@ -163,9 +160,9 @@ const OnboardingPage = (props: PageProps) => {
           <div className="sm:mx-auto sm:w-full sm:max-w-[600px]">
             <div className="mx-auto px-4 sm:max-w-[520px]">
               <header>
-                <p className="font-cal mb-3 text-[28px] font-medium leading-7">
-                  {headers[currentStepIndex]?.title || "Undefined title"}
-                </p>
+                <h1 className="font-cal mb-3 text-[28px] font-semibold leading-8">
+                  {headingCase(headers[currentStepIndex]?.title)}
+                </h1>
 
                 {headers[currentStepIndex]?.subtitle.map((subtitle, index) => (
                   <p className="text-subtle font-sans text-sm font-normal" key={index}>

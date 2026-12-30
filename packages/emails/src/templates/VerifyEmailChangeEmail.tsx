@@ -54,7 +54,7 @@ export const VerifyEmailChangeEmail = (
           </span>
           <p
             style={{
-              color: `#6B7280`,
+              color: `#555A6E`,
               lineHeight: 1,
               fontWeight: 400,
             }}>
@@ -75,7 +75,7 @@ export const VerifyEmailChangeEmail = (
           </span>
           <p
             style={{
-              color: `#6B7280`,
+              color: `#555A6E`,
               lineHeight: 1,
               fontWeight: 400,
             }}>
@@ -90,7 +90,7 @@ export const VerifyEmailChangeEmail = (
             {props.language("happy_scheduling")}, <br />
             <a
               href={`mailto:${SUPPORT_MAIL_ADDRESS}`}
-              style={{ color: "#3E3E3E" }}
+              style={{ color: "#1E39D6" }}
               target="_blank"
               rel="noreferrer">
               <>{props.language("the_calcom_team", { companyName: SENDER_NAME })}</>

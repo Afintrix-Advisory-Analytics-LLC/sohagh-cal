@@ -1,5 +1,6 @@
 "use client";
 
+import { headingCase } from "@calcom/lib/headingCase";
 import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useState } from "react";
 
@@ -62,7 +63,7 @@ export function WizardForm({
       <div className={classNames("overflow-hidden md:mb-2 md:w-[700px]", containerClassname)}>
         <div className="px-6 py-5">
           <h1 className="font-cal text-emphasis text-2xl" data-testid="step-title">
-            {currentStepData.title}
+            {headingCase(currentStepData.title)}
           </h1>
           <p className="text-subtle text-sm" data-testid="step-description">
             {currentStepData.description}

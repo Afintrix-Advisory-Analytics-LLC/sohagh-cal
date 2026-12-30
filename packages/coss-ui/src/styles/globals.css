@@ -65,119 +65,91 @@
 
 :root {
   --radius: 0.625rem;
-  --background: var(--color-white);
-  --foreground: var(--color-neutral-800);
-  --card: var(--color-white);
-  --card-foreground: var(--color-neutral-800);
-  --popover: var(--color-white);
-  --popover-foreground: var(--color-neutral-800);
-  --primary: var(--color-neutral-800);
-  --primary-foreground: var(--color-neutral-50);
-  --secondary: --alpha(var(--color-black) / 4%);
-  --secondary-foreground: var(--color-neutral-800);
-  --muted: --alpha(var(--color-black) / 4%);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--color-neutral-500) 90%,
-    var(--color-black)
-  );
-  --accent: --alpha(var(--color-black) / 4%);
-  --accent-foreground: var(--color-neutral-800);
-  --destructive: var(--color-red-500);
-  --destructive-foreground: var(--color-red-700);
-  --info: var(--color-blue-500);
-  --info-foreground: var(--color-blue-700);
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-700);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-700);
-  --border: --alpha(var(--color-black) / 8%);
-  --input: --alpha(var(--color-black) / 10%);
-  --ring: var(--color-neutral-400);
-  --chart-1: var(--color-orange-600);
-  --chart-2: var(--color-teal-600);
-  --chart-3: var(--color-cyan-900);
-  --chart-4: var(--color-amber-400);
-  --chart-5: var(--color-amber-500);
-  --sidebar: var(--color-neutral-50);
-  --sidebar-foreground: color-mix(
-    in srgb,
-    var(--color-neutral-800) 64%,
-    var(--sidebar)
-  );
-  --sidebar-primary: var(--color-neutral-800);
-  --sidebar-primary-foreground: var(--color-neutral-50);
-  --sidebar-accent: --alpha(var(--color-black) / 4%);
-  --sidebar-accent-foreground: var(--color-neutral-800);
-  --sidebar-border: --alpha(var(--color-black) / 6%);
-  --sidebar-ring: var(--color-neutral-400);
-  --code: var(--color-white);
+  --background: #FFFFFF;
+  --foreground: #393A56;
+  --card: #FFFFFF;
+  --card-foreground: #393A56;
+  --popover: #FFFFFF;
+  --popover-foreground: #393A56;
+  --primary: #1E39D6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F6F7FB;
+  --secondary-foreground: #121CA4;
+  --muted: #F6F7FB;
+  --muted-foreground: #70788F;
+  --accent: #EEF1FD;
+  --accent-foreground: #121CA4;
+  --destructive: #C0392B;
+  --destructive-foreground: #C0392B;
+  --info: #1E39D6;
+  --info-foreground: #121CA4;
+  --success: #15803D;
+  --success-foreground: #15803D;
+  --warning: #B45309;
+  --warning-foreground: #B45309;
+  --border: #E4E7F0;
+  --input: #E4E8F2;
+  --ring: #1E39D6;
+  --chart-1: #1E39D6;
+  --chart-2: #D5AA55;
+  --chart-3: #0E1340;
+  --chart-4: #8FA0EC;
+  --chart-5: #B78023;
+  --sidebar: #F6F7FB;
+  --sidebar-foreground: #393A56;
+  --sidebar-primary: #1E39D6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EEF1FD;
+  --sidebar-accent-foreground: #121CA4;
+  --sidebar-border: #E4E7F0;
+  --sidebar-ring: #1E39D6;
+  --code: #F9FAFD;
   --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-black) / 4%);
+  --code-highlight: #EEF0F6;
 }
 
 .dark {
-  --background: color-mix(
-    in srgb,
-    var(--color-neutral-950) 96%,
-    var(--color-white)
-  );
-  --foreground: var(--color-neutral-100);
-  --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
-  --card-foreground: var(--color-neutral-100);
-  --popover: color-mix(in srgb, var(--background) 96%, var(--color-white));
-  --popover-foreground: var(--color-neutral-100);
-  --primary: var(--color-neutral-100);
-  --primary-foreground: var(--color-neutral-800);
-  --secondary: --alpha(var(--color-white) / 4%);
-  --secondary-foreground: var(--color-neutral-100);
-  --muted: --alpha(var(--color-white) / 4%);
-  --muted-foreground: color-mix(
-    in srgb,
-    var(--color-neutral-500) 90%,
-    var(--color-white)
-  );
-  --accent: --alpha(var(--color-white) / 4%);
-  --accent-foreground: var(--color-neutral-100);
-  --destructive: color-mix(
-    in srgb,
-    var(--color-red-500) 90%,
-    var(--color-white)
-  );
-  --destructive-foreground: var(--color-red-400);
-  --info: var(--color-blue-500);
-  --info-foreground: var(--color-blue-400);
-  --success: var(--color-emerald-500);
-  --success-foreground: var(--color-emerald-400);
-  --warning: var(--color-amber-500);
-  --warning-foreground: var(--color-amber-400);
-  --border: --alpha(var(--color-white) / 6%);
-  --input: --alpha(var(--color-white) / 8%);
-  --ring: var(--color-neutral-500);
-  --chart-1: var(--color-blue-700);
-  --chart-2: var(--color-emerald-500);
-  --chart-3: var(--color-amber-500);
-  --chart-4: var(--color-purple-500);
-  --chart-5: var(--color-rose-500);
-  --sidebar: color-mix(
-    in srgb,
-    var(--color-neutral-950) 97%,
-    var(--color-white)
-  );
-  --sidebar-foreground: color-mix(
-    in srgb,
-    var(--color-neutral-100) 64%,
-    var(--sidebar)
-  );
-  --sidebar-primary: var(--color-neutral-100);
-  --sidebar-primary-foreground: var(--color-neutral-800);
-  --sidebar-accent: --alpha(var(--color-white) / 4%);
-  --sidebar-accent-foreground: var(--color-neutral-100);
-  --sidebar-border: --alpha(var(--color-white) / 5%);
-  --sidebar-ring: var(--color-neutral-400);
-  --code: color-mix(in srgb, var(--background) 98%, var(--color-white));
+  --background: #0c101a;
+  --foreground: #b4bccb;
+  --card: #131826;
+  --card-foreground: #b4bccb;
+  --popover: #131826;
+  --popover-foreground: #b4bccb;
+  --primary: #1E39D6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #181e2c;
+  --secondary-foreground: #f7f8fb;
+  --muted: #181e2c;
+  --muted-foreground: #8a93a5;
+  --accent: #171e44;
+  --accent-foreground: #f7f8fb;
+  --destructive: #e8776b;
+  --destructive-foreground: #e8776b;
+  --info: #a3b2f8;
+  --info-foreground: #a3b2f8;
+  --success: #48b98a;
+  --success-foreground: #48b98a;
+  --warning: #dfa94d;
+  --warning-foreground: #dfa94d;
+  --border: #252b3a;
+  --input: #252b3a;
+  --ring: #1E39D6;
+  --chart-1: #1E39D6;
+  --chart-2: #e2be79;
+  --chart-3: #a3b2f8;
+  --chart-4: #3d4c96;
+  --chart-5: #dfa94d;
+  --sidebar: #131826;
+  --sidebar-foreground: #b4bccb;
+  --sidebar-primary: #1E39D6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #171e44;
+  --sidebar-accent-foreground: #f7f8fb;
+  --sidebar-border: #252b3a;
+  --sidebar-ring: #1E39D6;
+  --code: #131826;
   --code-foreground: var(--foreground);
-  --code-highlight: --alpha(var(--color-white) / 4%);
+  --code-highlight: #181e2c;
 }
 
 @layer base {

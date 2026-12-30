@@ -1,6 +1,5 @@
 ---
 items:
-  - iframe: { src: https://www.youtube.com/embed/5KCjfa_4a58 }
   - 1.jpeg
   - 2.jpeg
   - 3.jpeg
@@ -27,7 +26,7 @@ Lass unsere KI rund um die Uhr die Anliegen deiner Kunden betreuen. Über unsere
 Biete schnellen Service mit automatisierter 24/7-Anfragenbearbeitung.
 
 ## Terminplanung
-Unsere KI kann während dem Gespräch Termine vereinbaren – kompatibel mit allen Kalendern, die auch cal.com unterstützen.
+Unsere KI kann während dem Gespräch Termine vereinbaren – kompatibel mit allen Kalendern, die auch Afintrix unterstützen.
 
 
 {DESCRIPTION}

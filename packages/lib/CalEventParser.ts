@@ -136,10 +136,10 @@ export const getAppsStatus = (t: TFunction, appsStatus?: AppsStatus[] | null) =>
   return `\n${t("apps_status")}
       ${appsStatus.map((app) => {
         return `\n- ${app.appName} ${
-          app.success >= 1 ? `✅ ${app.success > 1 ? `(x${app.success})` : ""}` : ""
+          app.success >= 1 ? `Added ${app.success > 1 ? `(x${app.success})` : ""}` : ""
         }${
           app.warnings && app.warnings.length >= 1 ? app.warnings.map((warning) => `\n   - ${warning}`) : ""
-        } ${app.failures && app.failures >= 1 ? `❌ ${app.failures > 1 ? `(x${app.failures})` : ""}` : ""} ${
+        } ${app.failures && app.failures >= 1 ? `Failed ${app.failures > 1 ? `(x${app.failures})` : ""}` : ""} ${
           app.errors && app.errors.length >= 1 ? app.errors.map((error) => `\n   - ${error}`) : ""
         }`;
       })}
@@ -201,7 +201,7 @@ export const getProviderName = (location?: string | null): string => {
   if (location && location.includes("integrations:")) {
     let locationName = location.split(":")[1];
     if (locationName === "daily") {
-      locationName = "Cal Video";
+      locationName = "Afintrix Video";
     }
     return locationName[0].toUpperCase() + locationName.slice(1);
   }

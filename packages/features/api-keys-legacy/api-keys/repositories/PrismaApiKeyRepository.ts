@@ -49,7 +49,7 @@ export class PrismaApiKeyRepository {
       orderBy: { createdAt: "desc" },
     });
     return apiKeys.filter((apiKey) => {
-      if (apiKey.note?.startsWith("Cal.ai Phone API Key")) {
+      if (apiKey.note?.startsWith("Afintrix AI Phone API Key")) {
         return false;
       }
       return true;

@@ -1,5 +1,6 @@
 "use client";
 
+import { easternDateTime } from "@calcom/lib/afintrixDates";
 import type { AuditActorType } from "@calcom/features/booking-audit/lib/repository/IAuditActorRepository";
 import ServerTrans from "@calcom/lib/components/ServerTrans";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
@@ -184,7 +185,7 @@ function JsonViewer({ data }: JsonViewerProps) {
   const lineNumberWidth = Math.max(2, Math.ceil(Math.log10(lineCount)) + 1);
 
   return (
-    <div className="bg-default p-3 rounded-md text-[10px] overflow-x-auto font-mono">
+    <div className="bg-default p-3 rounded-md text-[11px] overflow-x-auto font-mono">
       {lines.map((line, idx) => (
         <div key={idx} className="flex gap-2">
           <span
@@ -307,7 +308,7 @@ function BookingLogsTimeline({ logs }: BookingLogsTimelineProps) {
                         {actorRole && <span>{` (${t(actorRole)})`}</span>}
                       </span>
                       <span>•</span>
-                      <Tooltip content={format(new Date(log.timestamp), "yyyy-MM-dd HH:mm:ss")}>
+                      <Tooltip content={easternDateTime(log.timestamp)}>
                         <span>{formatDistanceToNow(new Date(log.timestamp), { addSuffix: true })}</span>
                       </Tooltip>
                     </div>
@@ -366,7 +367,7 @@ function BookingLogsTimeline({ logs }: BookingLogsTimelineProps) {
                       <div className="flex items-start gap-2 py-2 px-3 border-b border-subtle">
                         <span className="font-medium text-emphasis w-[140px]">{t("timestamp")}</span>
                         <span className="text-default">
-                          {format(new Date(log.timestamp), "yyyy-MM-dd HH:mm:ss")}
+                          {easternDateTime(log.timestamp)}
                         </span>
                       </div>
                       {log.displayJson && Object.keys(log.displayJson).length > 0 && (

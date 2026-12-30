@@ -30,10 +30,5 @@ export const seoConfig: {
     siteName: APP_NAME,
   },
   defaultNextSeo: {
-    twitter: {
-      handle: "@calcom",
-      site: "@calcom",
-      cardType: "summary_large_image",
-    },
   },
 } as const;

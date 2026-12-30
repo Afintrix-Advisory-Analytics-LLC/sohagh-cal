@@ -1,5 +1,6 @@
 "use client";
 
+import { easternDateTime } from "@calcom/lib/afintrixDates";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { CheckIcon } from "@coss/ui/icons";
 
@@ -52,7 +53,7 @@ export default function DryRunSuccessful() {
           <div className="col-span-2 mb-6">{sampleBookingInfo.title}</div>
 
           <div className="font-medium">{t("when")}</div>
-          <div className="col-span-2 mb-6">{new Date(sampleBookingInfo.startTime).toLocaleString()}</div>
+          <div className="col-span-2 mb-6">{easternDateTime(sampleBookingInfo.startTime)}</div>
 
           <div className="font-medium">{t("who")}</div>
           <div className="col-span-2 mb-6">

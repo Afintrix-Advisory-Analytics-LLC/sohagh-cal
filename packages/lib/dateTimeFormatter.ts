@@ -1,3 +1,4 @@
+import { afxDateFormat } from "./afintrixDates";
 import dayjs from "@calcom/dayjs";
 
 type DateTimeStyle = "full" | "long" | "medium" | "short";
@@ -15,13 +16,6 @@ const MAX_FORMATTER_CACHE = 1000;
 const MAX_WEEKDAY_CACHE = 500;
 
 const WEEKDAY_FORMATS = { short: "ddd", long: "dddd" } as const;
-const MONTH_FORMATS = { long: "MMMM", short: "MMM", numeric: "M", "2-digit": "MM", narrow: "MMM" } as const;
-const DATE_FORMATS = {
-  full: "dddd, MMMM D, YYYY",
-  long: "MMMM D, YYYY",
-  medium: "MMM D, YYYY",
-  short: "M/D/YY",
-} as const;
 
 const localeSupport = new Map<string, boolean>();
 const formatterCache = new Map<string, Intl.DateTimeFormat>();
@@ -62,22 +56,6 @@ function buildIntlOptions(options: DateTimeFormatOptions, includeMonth = true): 
   };
 }
 
-function formatWithDayjs(date: Date, options: DateTimeFormatOptions): string {
-  const { locale, dateStyle, timeStyle, month, hour12, timeZone } = options;
-  const dayjsDate = timeZone ? dayjs(date).tz(timeZone).locale(locale) : dayjs(date).locale(locale);
-
-  if (month) {
-    const formatted = dayjsDate.format(MONTH_FORMATS[month] || "MMM");
-    return month === "narrow" ? formatted.charAt(0) : formatted;
-  }
-
-  const parts: string[] = [];
-  if (dateStyle) parts.push(DATE_FORMATS[dateStyle]);
-  if (timeStyle) parts.push(hour12 ? "h:mm A" : "HH:mm");
-
-  return dayjsDate.format(parts.join(" ") || "YYYY-MM-DD HH:mm");
-}
-
 function getDateForWeekday(day: number): Date {
   const today = new Date();
   const diff = day - today.getDay();
@@ -87,17 +65,11 @@ function getDateForWeekday(day: number): Date {
 }
 
 export function formatDateTime(date: Date, options: DateTimeFormatOptions): string {
-  if (isSupported(options.locale)) {
-    return getFormatter(options.locale, buildIntlOptions(options)).format(date);
-  }
-  return formatWithDayjs(date, options);
+  return afxDateFormat(options.locale, buildIntlOptions(options)).format(date);
 }
 
 export function formatDateTimeRange(startDate: Date, endDate: Date, options: DateTimeFormatOptions): string {
-  if (isSupported(options.locale)) {
-    return getFormatter(options.locale, buildIntlOptions(options, false)).formatRange(startDate, endDate);
-  }
-  return `${formatWithDayjs(startDate, options)} — ${formatWithDayjs(endDate, options)}`;
+  return afxDateFormat(options.locale, buildIntlOptions(options, false)).formatRange(startDate, endDate);
 }
 
 export function formatWeekday(locale: string, day: number, format: "short" | "long"): string {

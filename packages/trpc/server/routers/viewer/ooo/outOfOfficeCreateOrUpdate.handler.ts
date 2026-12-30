@@ -1,3 +1,4 @@
+import { afxDateFormat } from "@calcom/lib/afintrixDates";
 import { v4 as uuidv4 } from "uuid";
 
 import { selectOOOEntries } from "@calcom/app-store/zapier/api/subscriptions/listOOOEntries";
@@ -260,14 +261,14 @@ export const outOfOfficeCreateOrUpdate = async ({ ctx, input }: TBookingRedirect
       },
     });
     const t = await getTranslation(ctx.user.locale ?? "en", "common");
-    const formattedStartDate = new Intl.DateTimeFormat("en-US").format(createdOrUpdatedOutOfOffice.start);
-    const formattedEndDate = new Intl.DateTimeFormat("en-US").format(createdOrUpdatedOutOfOffice.end);
+    const formattedStartDate = afxDateFormat("en-US").format(createdOrUpdatedOutOfOffice.start);
+    const formattedEndDate = afxDateFormat("en-US").format(createdOrUpdatedOutOfOffice.end);
 
     const existingFormattedStartDate = previousOutOfOfficeEntry
-      ? new Intl.DateTimeFormat("en-US").format(previousOutOfOfficeEntry.start)
+      ? afxDateFormat("en-US").format(previousOutOfOfficeEntry.start)
       : "";
     const existingFormattedEndDate = previousOutOfOfficeEntry
-      ? new Intl.DateTimeFormat("en-US").format(previousOutOfOfficeEntry.end)
+      ? afxDateFormat("en-US").format(previousOutOfOfficeEntry.end)
       : "";
 
     const existingRedirectedUser = previousOutOfOfficeEntry?.toUser

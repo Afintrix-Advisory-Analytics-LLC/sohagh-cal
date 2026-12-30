@@ -792,7 +792,7 @@ class Office365CalendarService implements Calendar {
         this.log.warn("No timezone found in outlook mailbox settings, defaulting to Europe/London", {
           timezoneResponse,
         });
-        return "Europe/London";
+        return "America/New_York";
       }
 
       this.log.info("timezone found in outlook mailbox settings (legacy format)", {

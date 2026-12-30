@@ -192,7 +192,7 @@ export default function JoinCall(props: PageProps) {
         ) : (
           <img
             className="fixed z-10 hidden h-5 sm:inline-block"
-            src={`${WEBSITE_URL}/cal-logo-word-dark.svg`}
+            src={`${WEBSITE_URL}/afintrix/mark.png`}
             alt="Logo"
             style={{
               top: 47,
@@ -551,7 +551,7 @@ export function VideoMeetingInfo(props: VideoMeetingInfo) {
         <h3>{t("what")}:</h3>
         <p>{booking.title}</p>
         <h3>{t("invitee_timezone")}:</h3>
-        <p>{timeZone}</p>
+        <p>{timeZone?.replace(/_/g, " ")}</p>
         <h3>{t("when")}:</h3>
         <p suppressHydrationWarning={true}>
           {formatToLocalizedDate(startTime)} <br />

@@ -45,8 +45,8 @@ export const FlagAdminList = () => {
               {groupedFlags[type].map((flag: Flag, index: number) => (
                 <ListItem key={flag.slug} rounded={index === 0 || index === groupedFlags[type].length - 1}>
                   <div className="flex flex-1 flex-col">
-                    <ListItemTitle component="h3">{flag.slug}</ListItemTitle>
-                    <ListItemText component="p">{flag.description}</ListItemText>
+                    <ListItemTitle component="h3">{flag.slug.replace(/^cal-/, "")}</ListItemTitle>
+                    <ListItemText component="p">{flag.description?.replace(/\bCal(\.com)?(?= )/g, "Afintrix")}</ListItemText>
                   </div>
                   <div className="flex items-center gap-2 py-2">
                     <FlagToggle flag={flag} />

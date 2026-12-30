@@ -1,3 +1,4 @@
+import { afxDateFormat } from "@calcom/lib/afintrixDates";
 import { noop } from "@tanstack/react-table";
 import { formatInTimeZone } from "date-fns-tz";
 
@@ -64,9 +65,9 @@ const DateOverrideList = ({
       return `${formatInTimeZone(start, "UTC", "h:mm a")} - ${formatInTimeZone(end, "UTC", "h:mm a")}`;
     }
 
-    return `${new Intl.DateTimeFormat(i18n.language, { hour: "numeric", minute: "numeric", hour12 }).format(
+    return `${afxDateFormat(i18n.language, { hour: "numeric", minute: "numeric", hour12 }).format(
       new Date(start.toISOString().slice(0, -1))
-    )} - ${new Intl.DateTimeFormat(i18n.language, { hour: "numeric", minute: "numeric", hour12 }).format(
+    )} - ${afxDateFormat(i18n.language, { hour: "numeric", minute: "numeric", hour12 }).format(
       new Date(end.toISOString().slice(0, -1))
     )}`;
   };
@@ -78,7 +79,7 @@ const DateOverrideList = ({
           <div>
             <h3 className="text-emphasis text-sm">
               {!isPlatform &&
-                new Intl.DateTimeFormat(i18n.language, {
+                afxDateFormat(i18n.language, {
                   weekday: "long",
                   month: "long",
                   day: "numeric",
@@ -143,7 +144,7 @@ const DateOverrideList = ({
                 title={t("date_overrides_delete_on_date", {
                   date: isPlatform
                     ? formatInTimeZone(new Date(item.ranges[0].start), "UTC", "h:mm a")
-                    : new Intl.DateTimeFormat(i18n.language, {
+                    : afxDateFormat(i18n.language, {
                         weekday: "long",
                         month: "long",
                         day: "numeric",

@@ -36,7 +36,7 @@ export const OrganisationAccountVerifyEmail = (
         <div
           style={{
             borderRadius: "6px",
-            backgroundColor: "#101010",
+            backgroundColor: "#1B1E2B",
             padding: "6px 2px 6px 8px",
             flexShrink: 1,
           }}>
@@ -52,7 +52,7 @@ export const OrganisationAccountVerifyEmail = (
             {props.language("happy_scheduling")} <br />
             <a
               href={`mailto:${SUPPORT_MAIL_ADDRESS}`}
-              style={{ color: "#3E3E3E" }}
+              style={{ color: "#1E39D6" }}
               target="_blank"
               rel="noreferrer">
               <>{props.language("the_calcom_team", { companyName: COMPANY_NAME })}</>

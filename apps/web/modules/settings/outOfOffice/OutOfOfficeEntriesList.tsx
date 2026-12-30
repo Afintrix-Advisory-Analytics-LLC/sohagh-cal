@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon } from "@calcom/ui/components/icon";
 import dayjs from "@calcom/dayjs";
 import { ColumnFilterType, ZDateRangeFilterValue } from "@calcom/features/data-table";
 import SettingsHeader from "@calcom/features/settings/appDir/SettingsHeader";
@@ -178,7 +179,7 @@ function OutOfOfficeEntriesListContent({
                   className="flex flex-row items-center gap-3 py-2"
                   data-testid={`table-redirect-${item.toUser?.username || "n-a"}`}>
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-subtle">
-                    {item?.reason?.emoji || "🏝️"}
+                    <Icon name="calendar-x-2" className="text-subtle h-5 w-5" />
                   </div>
 
                   <div className="flex flex-col">

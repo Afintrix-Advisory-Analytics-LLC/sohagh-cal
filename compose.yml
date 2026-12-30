@@ -1,0 +1,50 @@
+# Afintrix deployment. Docker uses this file before docker-compose.yml, which is the original one.
+services:
+  cal-db:
+    image: postgres:17-alpine
+    container_name: afintrix-cal-db
+    restart: unless-stopped
+    env_file: cal.env
+    volumes:
+      - cal-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U calcom -d calcom"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [cal-internal]
+
+  cal:
+    build: .
+    image: afintrix/cal:local
+    container_name: afintrix-cal
+    restart: unless-stopped
+    depends_on:
+      cal-db:
+        condition: service_healthy
+    env_file: cal.env
+    environment:
+      EMAIL_FROM_NAME: Afintrix
+    networks: [cal-internal, dokploy-network]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=dokploy-network
+      - traefik.http.routers.afx-cal-web.rule=Host(`scheduling.afintrix.com`) || Host(`schedule.afintrix.com`)
+      - traefik.http.routers.afx-cal-web.entrypoints=web
+      - traefik.http.routers.afx-cal-web.middlewares=redirect-to-https@file
+      - traefik.http.routers.afx-cal-web.service=afx-cal
+      - traefik.http.routers.afx-cal-web.priority=50
+      - traefik.http.routers.afx-cal-sec.rule=Host(`scheduling.afintrix.com`) || Host(`schedule.afintrix.com`)
+      - traefik.http.routers.afx-cal-sec.entrypoints=websecure
+      - traefik.http.routers.afx-cal-sec.tls=true
+      - traefik.http.routers.afx-cal-sec.service=afx-cal
+      - traefik.http.routers.afx-cal-sec.priority=50
+      - traefik.http.services.afx-cal.loadbalancer.server.port=3000
+
+volumes:
+  cal-db-data:
+
+networks:
+  cal-internal:
+  dokploy-network:
+    external: true

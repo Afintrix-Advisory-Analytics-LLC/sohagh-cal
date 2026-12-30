@@ -21,12 +21,12 @@ const EmailScheduledBodyHeaderContent = (props: {
         <div
           data-testid="heading"
           style={{
-            fontFamily: "Roboto, Helvetica, sans-serif",
+            fontFamily: "Poppins, Arial, Helvetica, sans-serif",
             fontSize: 24,
             fontWeight: 700,
             lineHeight: "24px",
             textAlign: "center",
-            color: "#111827",
+            color: "#1B1E2B",
           }}>
           {props.title}
         </div>
@@ -38,12 +38,12 @@ const EmailScheduledBodyHeaderContent = (props: {
           <div
             data-testid="subHeading"
             style={{
-              fontFamily: "Roboto, Helvetica, sans-serif",
+              fontFamily: "Poppins, Arial, Helvetica, sans-serif",
               fontSize: 16,
               fontWeight: 400,
               lineHeight: "24px",
               textAlign: "center",
-              color: "#4B5563",
+              color: "#555A6E",
             }}>
             {props.subtitle}
           </div>
